@@ -1,0 +1,272 @@
+$theme-color: #143b7a;
+
+label {
+  display: block;
+}
+
+
+
+.row {
+  // margin-top: 50px;
+}
+
+input {
+  margin-bottom: 15px;
+}
+
+.address_div {
+  margin-top: 30px;
+  text-align: center;
+  padding-left: 20px;
+
+  .flex_box {
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    font-size: 12px;
+
+    mdb-icon {
+      font-size: 20px;
+      margin: 0px 10px;
+      color: $theme-color;
+    }
+
+    label {
+      margin-bottom: 0;
+      font-family: 'bold';
+      margin-left: 10px;
+    }
+  }
+}
+
+
+.header-bkg {
+  width: 100%;
+  height: 320px;
+  clip-path: polygon(0% 0%, 0% 80%, 50% 100%, 100% 80%, 100% 0%); 
+  background: black url('/assets/service-header.jpg') no-repeat fixed top;
+}
+
+/*
+
+
+
+
+*/
+
+.main-content{
+  z-index: 100;
+  position: relative;
+  margin-top: -150px;
+}
+
+.head_title {
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+
+  label {
+    font-size: 3rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    margin: 0;
+    color: white;
+    background-color: #0000004b;
+    padding: 10px 20px;
+    border-radius: 16px;
+  }
+}
+
+.details-section{
+
+  margin-top: 150px;
+
+  .title-1{
+    font-size: 2rem;
+    font-weight: 800;
+  }
+  .title-2{
+    margin-top: 20px;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .title-3{
+    margin-top: 30px;
+    margin-bottom: 20px !important;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+  .service-item{
+    display: flex;
+    margin-bottom: 10px;
+    img{
+      margin-inline-start: 10px;
+      margin-inline-end: 16px;
+      width: 15px;
+      height: auto;
+      object-fit: contain;
+    }
+    label{
+      font-weight: 500;
+      font-size: 1rem;
+    }
+  }
+
+  img{
+    width: 100%;
+    height: auto;
+  }
+  iframe{
+    margin-top: 30px;
+    width: 100%;
+    border: none;
+    height: 300px;
+  }
+}
+
+.services-section {
+  width: 100%;
+  // height: 370px;
+  margin-top: 80px;
+  padding-bottom: 100px;
+  background: black url('/assets/service-3.png') no-repeat fixed center;
+
+  .service-item{
+    display: flex;
+    margin-bottom: 10px;
+    margin-top: 100px;
+
+    img{
+      margin-inline-start: 10px;
+      margin-inline-end: 16px;
+      width: 40px;
+      height: auto;
+      object-fit: contain;
+    }
+    label{
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: white;
+    }
+  }
+}
+
+.form-container {
+  margin-top: 20px;
+  padding: 50px 20px;
+  border: none !important;
+  border-radius: 0px !important;
+  background-color: transparent !important;
+  // box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+  // box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
+
+
+  .head_title {
+    margin-bottom: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+
+    label {
+      font-size: 2.2rem;
+      font-weight: 700;
+      text-transform: capitalize;
+      margin: 0;
+      color: black;
+    }
+  }
+
+  input {
+    background-color: #ECEFF3;
+    border: none;
+    padding: 0px 20px;
+    font-size: .8rem;
+  }
+
+  textarea {
+    background-color: #ECEFF3;
+    border: none;
+    padding: 10px 20px;
+    font-size: .8rem;
+    height: 146px;
+  }
+  .submit-hint{
+    color: grey;
+    font-size: .9rem;
+    font-weight: 600;
+  }
+
+  .form-group {
+    label {
+      margin-bottom: 8px !important;
+      font-size: .8rem;
+      font-weight: 500;
+      color: grey;
+    }
+  }
+
+  mat-form-field{
+    width: 100%;
+
+    // adjust picker btn alignment center
+    ::ng-deep .mat-input-element{
+      vertical-align: baseline !important;
+    }
+  }
+
+  .btn {
+    // background: $theme-color;
+    background: #000;
+    border-radius: 3px;
+    color: white;
+    font-weight: 700;
+    margin-top: 10px;
+    width: 100%;
+  }
+}
+
+.time-table-container{
+  margin: 40px 20px;
+  padding: 40px 20px;
+  background-color: transparent !important;
+  border-radius: 0px;
+  border: 3px solid rgb(233, 233, 233);
+
+  .divider{
+    margin: 8px 0px;
+    border-bottom: 1px solid rgb(233, 233, 233); width: 100%;
+  }
+  label{
+    font-size: .8rem;
+    color: grey;
+    font-weight: 400;
+  }
+
+  .head_title{
+    font-size: 1rem;
+    color: rgba(0, 0, 0, 0.872);
+    font-weight: 400;
+  }
+  img{
+    width: 25px;
+    height: auto;
+  }
+}
+
+
+@media only screen and (max-width: 768px) {
+  .header-bkg {
+    background-attachment: initial !important;
+  }
+  .services-section {
+    background-attachment: initial !important;
+  }
+  .form-container {
+    padding: 50px 30px;
+  }
+}
+

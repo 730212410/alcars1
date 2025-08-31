@@ -1,0 +1,350 @@
+<!-- Header bkg -->
+<div class="header-bkg"></div>
+
+<div class="main-content">
+
+  <!-- Header title -->
+  <div class="head_title container">
+    <label>{{util.translate('OUR SERVICES')}} </label>
+  </div>
+  
+  <!-- Details Section -->
+  <div class="container">
+    <div class="row details-section">
+    
+      <div class="col-md-8">
+        <label class="title-1">
+          <span style="color:#d61b18">{{ util.translate('JAC') }}</span>
+          {{ util.translate('SERVICE CENTER') }}
+        </label>
+        <label class="title-2">
+          {{ util.translate('Explore the comprehensive suite of automotive services offered by our official dealership. Our team excels in sales and aftersales, delivering unparalleled solutions to elevate your driving experience. Drive with confidence and distinction.'
+          ) }}
+        </label>
+        <label class="title-3">
+          {{ util.translate('OUR SERVICES INCLUDE') }}
+        </label>
+    
+        <!-- services list -->
+        <div class="row">
+    
+          <div class="col-md-6">
+            <div class="service-item">
+              <img [src]="'assets/imgs/right-icon.png'">
+              <label class="title-4">
+                {{ util.translate('General Automotive Repair') }}
+              </label>
+            </div>
+            <div class="service-item">
+              <img [src]="'assets/imgs/right-icon.png'">
+              <label>
+                {{ util.translate('Preventative Car Maintenance') }}
+              </label>
+            </div>
+            <div class="service-item">
+              <img [src]="'assets/imgs/right-icon.png'">
+              <label>
+                {{ util.translate('Air Conditioning and Heater Service') }}
+              </label>
+            </div>
+            <div class="service-item">
+              <img [src]="'assets/imgs/right-icon.png'">
+              <label>
+                {{ util.translate('Cooling System and Radiator Repair') }}
+              </label>
+            </div>
+            <div class="service-item">
+              <img [src]="'assets/imgs/right-icon.png'">
+              <label>
+                {{ util.translate('Synthetic Motor Oil Replacement') }}
+              </label>
+            </div>
+          </div>
+    
+          <div class="col-md-6">
+            <div class="service-item">
+              <img [src]="'assets/imgs/right-icon.png'">
+              <label class="title-4">
+                {{ util.translate('Oil Filter Replacement') }}
+              </label>
+            </div>
+            <div class="service-item">
+              <img [src]="'assets/imgs/right-icon.png'">
+              <label>
+                {{ util.translate('Brake Repair') }}
+              </label>
+            </div>
+            <div class="service-item">
+              <img [src]="'assets/imgs/right-icon.png'">
+              <label>
+                {{ util.translate('Engine Diagnostic') }}
+              </label>
+            </div>
+            <div class="service-item">
+              <img [src]="'assets/imgs/right-icon.png'">
+              <label>
+                {{ util.translate('Belts, Hoses, Fluids') }}
+              </label>
+            </div>
+            <div class="service-item">
+              <img [src]="'assets/imgs/right-icon.png'">
+              <label>
+                {{ util.translate('Transmission Services') }}
+              </label>
+            </div>
+          </div>
+    
+        </div>
+    
+        <label class="title-2">
+          {{ util.translate('Save yourself some time by scheduling service right here. After you submit the form, we will be in touch ot confirm your service appointment. It doesnt get much easier than that.') }}
+        </label>
+    
+        <iframe loading="lazy"
+          src="https://maps.google.com/maps?q=XRWJ%2B7F9%2C%20Wasfi%20At-Tall%20St.%2C%20Amman&amp;t=m&amp;z=18&amp;output=embed&amp;iwloc=near"
+          title="XRWJ+7F9, Wasfi At-Tall St., Amman" aria-label="XRWJ+7F9, Wasfi At-Tall St., Amman"></iframe>
+    
+      </div>
+    
+      <div class="col-md-4">
+        <img [src]="'assets/service-1.png'">
+        <br>
+        <br>
+        <img [src]="'assets/service-2.png'">
+      </div>
+    
+    </div>
+  </div>
+
+  <!-- services section -->
+  <div class="services-section">
+
+    <div class="container">
+      <div class="row">
+
+        <div class="col-md-4">
+          <div class="service-item">
+            <img style="transform: scale(1.2);" [src]="'assets/imgs/oil-icon.png'">
+            <label>
+              {{ util.translate('OIL CHANGES') }}
+            </label>
+          </div>
+          <div class="service-item">
+            <img [src]="'assets/imgs/brake-icon.png'">
+            <label>
+              {{ util.translate('BRAKE SERVICE') }}
+            </label>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="service-item">
+            <img [src]="'assets/imgs/air-icon.png'">
+            <label>
+              {{ util.translate('AIR CONDITIONING') }}
+            </label>
+          </div>
+          <div class="service-item">
+            <img [src]="'assets/imgs/gear-icon.png'">
+            <label>
+              {{ util.translate('TRANSMISSION') }}
+            </label>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="service-item">
+            <img [src]="'assets/imgs/battery-icon.png'">
+            <label>
+              {{ util.translate('AUTO ELECTRIC') }}
+            </label>
+          </div>
+          <div class="service-item">
+            <img [src]="'assets/imgs/tires-icon.png'">
+            <label>
+              {{ util.translate('TIRE & WHEEL SERVICE') }}
+            </label>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+
+  </div>
+
+<!-- form & times section -->
+<div class="container">
+  <div class="row">
+
+    <!-- FORM -->
+    <div class="col-md-8">
+
+      <div class="container card form-container">
+        <div class="head_title">
+          <label>{{util.translate('SCHEDULE SERVICE')}} </label>
+        </div>
+    
+        <div class="row">
+    
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="modal_lbl">{{util.translate('Full Name')}}</label>
+              <input class="form-control" [(ngModel)]="service.name" [ngModelOptions]="{standalone: true}"
+                [placeholder]="util.translate(' ')">
+            </div>
+            <div class="form-group">
+              <label class="modal_lbl">{{util.translate('make/model')}}</label>
+              <input class="form-control" [(ngModel)]="service.model" [ngModelOptions]="{standalone: true}"
+                [placeholder]="util.translate(' ')">
+            </div>
+           
+          </div>
+    
+          <div class="col-md-4">
+            
+            <div class="form-group">
+              <label class="modal_lbl">{{util.translate('Email*')}}</label>
+              <input class="form-control" [(ngModel)]="service.email" [ngModelOptions]="{standalone: true}"
+                [placeholder]="util.translate(' ')">
+            </div>
+
+            <div class="form-group">
+              <label class="modal_lbl">{{util.translate('Mileage (optional)')}}</label>
+              <input class="form-control" [(ngModel)]="service.km" [ngModelOptions]="{standalone: true}"
+                [placeholder]="util.translate(' ')">
+            </div>
+ 
+          </div>
+
+          <div class="col-md-4">
+    
+            <div class="form-group">
+              <label class="modal_lbl">{{util.translate('Phone')}}</label>
+              <input class="form-control" [(ngModel)]="service.phone" [ngModelOptions]="{standalone: true}"
+                [placeholder]="util.translate('Phone Number')">
+                </div>
+
+            <div class="form-group">
+              <label class="modal_lbl">{{util.translate('Best time')}}</label>
+              <mat-form-field class="" >
+                <input matInput [matDatepicker]="datepicker" (dateChange)="updateDate($event)">
+                <mat-datepicker-toggle matSuffix [for]="datepicker"></mat-datepicker-toggle>
+                <mat-datepicker #datepicker></mat-datepicker>
+              </mat-form-field>
+            </div>
+
+          </div>
+    
+          <div class="col-md-4">
+            <button type="button" mdbWavesEffect mdbBtn class="btn" (click)="submit()">{{util.translate('REQUEST A SERVICE')}}
+            </button>
+          </div>
+
+          <div class="col-md-8 d-flex align-items-center">
+            <label class="submit-hint">{{util.translate('By submitting this form you will be scheduling a service appointment at no obligation and will be contacted within 48 hours by a service advisor.')}} </label>
+          </div>
+    
+        </div>
+    
+      </div>
+
+    </div>
+
+    <!-- TIMES TABLE -->
+    <div class="col-md-4 d-flex flex-column justify-content-center">
+      <div class="card time-table-container">
+        <div class="">
+
+            <div class="d-flex">
+              <img [src]="'assets/imgs/time-icon.png'">
+              <label class="head_title px-3">
+                {{ util.translate('HOURS OF OPERATION') }}
+              </label>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+              <label class="">
+                {{ util.translate('SUNDAY') }}
+              </label>
+              <label class="">
+                {{ util.translate('8:30 AM -5.00 PM') }}
+              </label>
+            </div>
+
+            <div class="divider" ></div>
+
+            <div class="d-flex justify-content-between">
+              <label class="">
+                {{ util.translate('MONDAY') }}
+              </label>
+              <label class="">
+                {{ util.translate('8:30 AM -5.00 PM') }}
+              </label>
+            </div>
+
+            <div class="divider" ></div>
+
+            <div class="d-flex justify-content-between">
+              <label class="">
+                {{ util.translate('TUESDAY') }}
+              </label>
+              <label class="">
+                {{ util.translate('8:30 AM -5.00 PM') }}
+              </label>
+            </div>
+
+            <div class="divider" ></div>
+
+            <div class="d-flex justify-content-between">
+              <label class="">
+                {{ util.translate('WEDNESDAY') }}
+              </label>
+              <label class="">
+                {{ util.translate('8:30 AM -5.00 PM') }}
+              </label>
+            </div>
+
+            <div class="divider" ></div>
+
+            <div class="d-flex justify-content-between">
+              <label class="">
+                {{ util.translate('THURSDAY') }}
+              </label>
+              <label class="">
+                {{ util.translate('8:30 AM -5.00 PM') }}
+              </label>
+            </div>
+
+            <div class="divider" ></div>
+
+            <div class="d-flex justify-content-between">
+              <label class="">
+                {{ util.translate('FRIDAY') }}
+              </label>
+              <label class="">
+                {{ util.translate('CLOSED') }}
+              </label>
+            </div>
+
+            <div class="divider" ></div>
+
+            <div class="d-flex justify-content-between">
+              <label class="">
+                {{ util.translate('SATURDAY') }}
+              </label>
+              <label class="">
+                {{ util.translate('8:30 AM -5.00 PM') }}
+              </label>
+            </div>
+
+        </div>
+      </div>
+      
+    </div>
+
+  </div>
+</div>
+
+
+</div>

@@ -1,0 +1,67 @@
+<!-- 
+
+BLOG
+
+ -->
+
+ <!-- deprecated -->
+<div class="blog-section d-none" *ngIf="blogs?.length">
+  <div class="container">
+    <!-- <label class="section-title">{{util.translate('Our News')}}</label> -->
+
+    <div class="row item_div">
+      <div class="pro_col col-lg-6 col-sm-12 col-md-6 col-xs-12" *ngFor="let item of blogs" (click)="goToBlogs(item)">
+        <div class="pro_div hoverable">
+          <div class="rest_img bg_image" [style.backgroundImage]="'url('+api.mediaURL+ item.cover_en +')'">
+            <div class="overlay">
+              <label class="date">{{getDate(item.updated_at)}} </label>
+              <label class="date">{{getMonth(item.updated_at)}} </label>
+              <label class="date">{{getYear(item.updated_at)}} </label>
+            </div>
+          </div>
+          <div class="content_div">
+            <label class="pro_name">{{ lng == 'ar' ? (item.title_ar.length>300)? (item.title_ar |
+              slice:0:300)+'..':(item.title_ar) : (item.title_en.length>300)? (item.title_en |
+              slice:0:300)+'..':(item.title_en) }} </label>
+            <label class="addr" [innerHTML]="getContent(item)">
+            </label>
+            <div class="details_flex">
+              <label>{{util.translate('Read More')}}</label>
+              <!-- <mdb-icon fas icon="arrow-right"></mdb-icon> -->
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <mdb-icon fas icon="long-arrow-alt-right" class="all_items"></mdb-icon>
+    </div>
+  </div>
+</div>
+
+<!--  -->
+<div class="blog-section" *ngIf="blogs?.length">
+  <div class="container-fluid">
+    <!-- <label class="section-title">{{util.translate('Our News')}}</label> -->
+
+    <div class="row item_div mx-3">
+      <div class="pro_col col-md-4 col-xs-12" *ngFor="let item of blogs" (click)="goToBlogs(item)">
+        <div class="pro_div hoverable">
+         
+          <div class="rest_img bg_image" [style.backgroundImage]="'url('+api.mediaURL+ item.cover_en +')'">
+            <div class="overlay">
+              <label class="pro_name">{{ lng == 'ar' ? (item.title_ar.length>300)? (item.title_ar |
+                slice:0:300)+'..':(item.title_ar) : (item.title_en.length>300)? (item.title_en |
+                slice:0:300)+'..':(item.title_en) }} </label>
+              <label class="addr" [innerHTML]="getContent(item)"></label>
+              <!-- <div class="details_flex">
+                <label>{{util.translate('Read More')}}</label>
+              </div> -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <!-- <mdb-icon fas icon="long-arrow-alt-right" class="all_items"></mdb-icon> -->
+    </div>
+  </div>
+</div>

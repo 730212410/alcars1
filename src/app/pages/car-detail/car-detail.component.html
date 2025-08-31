@@ -1,0 +1,312 @@
+<div *ngIf="apiCalled ==false" class="centerItem">
+  <div class="spinner-border text-success" role="status">
+    <span class="sr-only">{{util.translate('Loading...')}}</span>
+  </div>
+</div>
+
+<div class="container" style="direction:ltr !important;" *ngIf="apiCalled == true">
+
+  <div class="row mt-5 mb-4">
+    <div class="col-lg-12 ">
+      <div class="recommend-slider mb-3 sticky_sidebar">
+        <owl-carousel-o [options]="customOptions">
+          <ng-container *ngFor="let image of images">
+            <ng-template carouselSlide>
+              <div class="product-detail-img rounded overflow-hidden">
+                <a>
+                  <div [ngStyle]="{'background-image': 'url('+ api.mediaURL + image +')'}" class="car-img" style="height:300px"></div>
+                </a>
+              </div>
+            </ng-template>
+          </ng-container>
+        </owl-carousel-o>
+      </div>
+    </div>
+
+    <!-- 
+            COLORS Selector
+      -->
+
+    <div *ngIf="colorsList.length > 0" class="container d-flex justify-content-center align-items-center w-100 mb-4 ">
+      <div class="row container mx-auto px-3" style="border-bottom: 1px solid rgb(133, 132, 132);"></div>
+      <label class="px-3" style="font-size: 1.1rem; white-space:nowrap; font-weight: 600;">
+        {{ util.translate('SELECT A COLOR') }}
+      </label> 
+      <div class="row container mx-auto px-3" style="border-bottom: 1px solid rgb(133, 132, 132);"></div>
+    </div>
+
+    <div class="colors-section">
+      <div *ngFor="let colorItem of colorsList" class="item-container" (click)="pickColor(colorItem)">
+        <div class="item-title-container">
+          <div class="item-color-code"
+            [style]="{'background-color': colorItem.code, 'transform': selectedColorItem == colorItem ?  'scale(1.5)' : 'scale(1.4)' , 'border': selectedColorItem == colorItem ?  '1px solid #dddddd' : '1px solid #eee' }">
+            <div class="triangle"></div>
+          </div>
+          <label *ngIf="this.lng === 'en'">{{ colorItem.title_en.length > 20 ? (colorItem.title_en | slice:0:20)+'..' : colorItem.title_en }}</label> 
+          <label *ngIf="this.lng === 'ar'">{{ colorItem.title_ar.length > 20 ? (colorItem.title_ar | slice:0:20)+'..' : colorItem.title_ar }}</label> 
+        </div>
+      </div>
+    </div>
+    <!--
+    <label class="selected-color-lbl" *ngIf="selectedColorItem">{{ this.lng === 'ar' ? selectedColorItem.title_ar :
+      selectedColorItem.title_en }}</label>
+      -->
+
+  </div>
+</div>
+
+<div class="container" *ngIf="apiCalled == true">
+
+  <label class="item-title w-100 text-start">
+    {{this.lng === 'ar' ? (title_ar.length>50)? (title_ar | slice:0:50)+'..':(title_ar) : (title_en.length>50)?
+    (title_en | slice:0:50)+'..':(title_en) }}
+  </label>
+
+  <div class="d-flex justify-content-start">
+    <label class="year-fuel text-start">
+      {{ year_of_manufacture }}
+    </label>
+    <label class="year-fuel" style="padding:0px 3px">
+      |
+    </label>
+    <label class="year-fuel text-start">
+      {{ fuel_type > 0 ? this.lng === 'ar' ? fuelTypeList[fuel_type-1].title_ar : fuelTypeList[fuel_type-1].title_en  : '' }}
+    </label>
+  </div>
+
+  <!--
+  <label class="item-price text-start">
+    {{ util.getFormatedNumber(util.currency() == "JD" ? carInfo.price_jd : carInfo.price_usd) + " " + (util.currency() == "JD"  ? util.translate('JD') : util.translate('USD'))}}
+  </label>
+-->
+
+  <br>
+
+  <div class="d-flex flex-row justify-content-start align-items-center flex-wrap mb-3">
+    <label *ngIf="pdfLink" (click)="downloadPdf(pdfLink)" class="brochure-btn animate">
+      {{ util.translate('Download Brochure') }}
+    </label>
+    <label (click)="compare(carId)" class="brochure-btn animate"> {{ util.translate('Compare') }}</label>
+  </div>
+
+  <div class="row">
+
+    <div class="col-lg-6" [style]="util.deviceType == 'mobile' ? '': 'border-inline-end: 1px solid grey; padding-inline-end: 32px' " >
+        <!-- Performance -->
+        <div class="carousel-cell col-lg-12 rounded">
+
+          <label class="item-title">
+            <img class="icon-title-image" src="/assets/imgs/icons/performance.png">
+            {{ this.util.translate('Performance') }}
+          </label>
+
+          <div class="container mx-md-3 mx-sm-1">
+            <div class="row">
+
+              <div *ngIf="horse_power > 0" class="col-lg-12 col-12 data-holder"
+                [ngClass]="this.lng == 'ar' ? 'border-line-right' : 'border-line-left'">
+                <label class="feature-property">{{ util.translate('Horse Power') }}</label>
+                <label class="feature-value"> {{ horse_power }} {{ util.translate('Horse') }} </label>
+              </div>
+
+              <div *ngIf="engine_capacity > 0" class="col-lg-12 col-12 data-holder"
+                [ngClass]="this.lng == 'ar' ? 'border-line-right' : 'border-line-left'">
+                <label class="feature-property">{{ util.translate('Engine Capacity') }}</label>
+                <label class="feature-value"> {{ engine_capacity }} {{ util.translate('cc') }} </label>
+              </div>
+
+              <div *ngIf="max_speed > 0" class="col-lg-12 col-12 data-holder"
+                [ngClass]="this.lng == 'ar' ? 'border-line-right' : 'border-line-left'">
+                <label class="feature-property">{{ util.translate('Max Speed') }}</label>
+                <label class="feature-value"> {{ max_speed }} {{ util.translate('Km/h') }} </label>
+              </div>
+
+              <div *ngIf="year_of_manufacture > 0" class="col-lg-12 col-12 data-holder"
+                [ngClass]="this.lng == 'ar' ? 'border-line-right' : 'border-line-left'">
+                <label class="feature-property">{{ util.translate('Year') }}</label>
+                <label class="feature-value"> {{ year_of_manufacture }} </label>
+              </div>
+
+              <div *ngIf="litre_100km > 0"  class="col-lg-12 col-12 data-holder"
+                [ngClass]="this.lng == 'ar' ? 'border-line-right' : 'border-line-left'">
+                <label class="feature-property">{{ util.translate('Fuel Consumption') }}</label>
+                <label class="feature-value"> {{ litre_100km }} {{ util.translate('litre/100km') }} </label>
+              </div>
+
+              <div *ngIf="seating_capacity > 0" class="col-lg-12 col-12 data-holder"
+                [ngClass]="this.lng == 'ar' ? 'border-line-right' : 'border-line-left'">
+                <label class="feature-property">{{ util.translate('Seats') }}</label>
+                <label class="feature-value"> {{ seating_capacity }} </label>
+              </div>
+
+              <div *ngIf="max_torque > 0" class="col-lg-12 col-12 data-holder"
+                [ngClass]="this.lng == 'ar' ? 'border-line-right' : 'border-line-left'">
+                <label class="feature-property">{{ util.translate('Max Torque') }}</label>
+                <label class="feature-value"> {{ max_torque }} {{ util.translate('N') }}</label>
+              </div>
+
+              <div *ngIf="transmission_type !=''" class="col-lg-12 col-12 data-holder"
+                [ngClass]="this.lng == 'ar' ? 'border-line-right' : 'border-line-left'">
+                <label class="feature-property">{{ util.translate('Transmission Type') }}</label>
+                <label class="feature-value"> {{ transmission_type }} </label>
+              </div>
+
+              <div *ngIf="fuel_tank_capacity > 0" class="col-lg-12 col-12 data-holder"
+                [ngClass]="this.lng == 'ar' ? 'border-line-right' : 'border-line-left'">
+                <label class="feature-property">{{ util.translate('Fuel Tank Capacity') }}</label>
+                <label class="feature-value"> {{ fuel_tank_capacity }} {{ util.translate('litre') }} </label>
+              </div>
+
+              <div *ngIf="fuel_type > 0" class="col-lg-12 col-12 data-holder"
+                [ngClass]="this.lng == 'ar' ? 'border-line-right' : 'border-line-left'">
+                <label class="feature-property">{{ util.translate('Fuel Type') }}</label>
+                <label class="feature-value"> 
+                {{ fuel_type > 0 ? this.lng === 'ar' ? fuelTypeList[fuel_type-1].title_ar : fuelTypeList[fuel_type-1].title_en  : '' }}
+                </label>
+              </div>
+
+              <div *ngIf="number_of_cylinder > 0" class="col-lg-12 col-12 data-holder"
+                [ngClass]="this.lng == 'ar' ? 'border-line-right' : 'border-line-left'">
+                <label class="feature-property">{{ util.translate('Number Of Cylinder') }}</label>
+                <label class="feature-value"> {{ number_of_cylinder }} </label>
+              </div>
+
+              <div *ngIf="trunk_size > 0" class="col-lg-12 col-12 data-holder"
+                [ngClass]="this.lng == 'ar' ? 'border-line-right' : 'border-line-left'">
+                <label class="feature-property">{{ util.translate('Trunk Size') }}</label>
+                <label class="feature-value"> {{ trunk_size }} {{ util.translate('litre') }}</label>
+              </div>
+
+              <div *ngIf="battery_capacity > 0" class="col-lg-12 col-12 data-holder"
+                [ngClass]="this.lng == 'ar' ? 'border-line-right' : 'border-line-left'">
+                <label class="feature-property">{{ util.translate('Battery Capacity') }}</label>
+                <label class="feature-value"> {{ battery_capacity ?? 0 }} </label>
+              </div>
+
+              <div *ngIf="battery_distance > 0" class="col-lg-12 col-12 data-holder"
+                [ngClass]="this.lng == 'ar' ? 'border-line-right' : 'border-line-left'">
+                <label class="feature-property">{{ util.translate('Battery Distance') }}</label>
+                <label class="feature-value"> {{ battery_distance ?? 0}} {{ util.translate('Km') }}</label>
+              </div>
+
+              <div *ngIf="drive_modes !=''"  class="col-lg-12 col-12 data-holder"
+                [ngClass]="this.lng == 'ar' ? 'border-line-right' : 'border-line-left'">
+                <label class="feature-property">{{ util.translate('Drive Modes') }}</label>
+                <label class="feature-value"> {{ drive_modes }} </label>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Safety -->
+        <div *ngIf="featuresList_safety.length > 0" class="carousel-cell col-lg-12">
+
+          <label class="item-title">
+            <img class="icon-title-image" src="/assets/imgs/icons/safety.png">
+            {{ this.util.translate('Safety') }}
+          </label>
+
+          <div class="container">
+            <div class="row">
+
+              <div *ngFor="let featureItem of featuresList_safety" class="feature-container col-12 d-flex flex-row align-items-center my-1">
+                <label class="feature-property"> {{ this.lng === 'ar' ? featureItem.title_ar : featureItem.title_en }}
+                </label>
+                <img class="icon-image" src="/assets/imgs/check.png">
+              </div>
+
+            </div>
+          </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6" >
+          <!-- Interior -->
+        <div *ngIf="featuresList_interior.length > 0" class="carousel-cell col-lg-12">
+
+          <label class="item-title">
+            <img class="icon-title-image" src="/assets/imgs/icons/interior.png">
+            {{ this.util.translate('Interior') }}
+          </label>
+
+          <div class="container">
+            <div class="row">
+
+              <div *ngFor="let featureItem of featuresList_interior" class="feature-container col-12 d-flex flex-row align-items-center my-1">
+                <label class="feature-property"> {{ this.lng === 'ar' ? featureItem.title_ar : featureItem.title_en }}
+                </label>
+                <img class="icon-image" src="/assets/imgs/check.png">
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Exterior -->
+        <div *ngIf="featuresList_exterior.length > 0" class="carousel-cell col-lg-12">
+
+          <label class="item-title">
+            <img class="icon-title-image" src="/assets/imgs/icons/exterior.png">
+            {{ this.util.translate('Exterior') }}
+          </label>
+
+          <div class="container">
+            <div class="row">
+
+              <div *ngFor="let featureItem of featuresList_exterior" class="feature-container col-12 d-flex flex-row align-items-center my-1">
+                <label class="feature-property"> {{ this.lng === 'ar' ? featureItem.title_ar : featureItem.title_en }}
+                </label>
+                <img class="icon-image" src="/assets/imgs/check.png">
+              </div>
+
+            </div>
+          </div>
+        </div>
+    </div>
+
+
+  </div>
+
+</div>
+
+<!-- 
+
+  GALLERY
+
+ -->
+
+<div class="Gallery_section">
+  <div class="container-fluid" style="direction:ltr !important;" *ngIf="images?.length">
+    <label class="section-title">{{ util.translate('Gallery') }}</label>
+    <carousel [cellWidth]="400" [height]="350" [autoplay]="false" [margin]="25" [dots]="false"  style="z-index: unset;"> <!--[counter]="true"
+      [counterSeparator]="' of '"-->
+      <div class="carousel-cell" *ngFor="let image of galleryImages; let i = index">
+        <div class="product-detail-img rounded overflow-hidden" (click)="openGalley(i)">
+          <a>
+            <div [ngStyle]="{'background-image': 'url('+ api.mediaURL + image +'),url(assets/images/placeholder.png)'}"
+              class="item-img "></div>
+          </a>
+        </div>
+      </div>
+    </carousel>
+  </div>
+</div>
+
+<!-- 
+
+FEATEURED Cars
+
+ -->
+
+<!-- <app-featured-carousel [theme]="featuredCarouselTheme"></app-featured-carousel> -->
+
+
+<!-- 
+
+Installments
+
+ -->
+
+<!-- <app-installment [theme]="installmentTheme"></app-installment> -->

@@ -1,0 +1,334 @@
+.installment_section {
+  padding-top: 20px;
+  padding-bottom: 30px;
+  background: var(--section-bkg-color);
+  background-size: 100% 100%;
+  background-size: cover;
+
+
+  .section-title {
+    font-weight: 700 !important;
+    font-size: 2rem;
+    text-align: center;
+    width: 100%;
+    padding: 0px 32px;
+    color: var(--section-title-color);
+  }
+
+  .section-title2 {
+    font-weight: 800 !important;
+    font-size: 3.0rem;
+    text-align: center;
+    width: 100%;
+    padding: 0px 32px;
+    color: var(--section-title-color);
+    margin-top: -14px;
+  }
+
+  .banner-image {
+    width: 100%;
+    height: auto;
+  }
+
+  .form-container {
+    background-color: var(--form-bkg-color);
+    box-shadow: 0 10px 40px 0px rgba(38, 40, 64, .2);
+    bottom: -180px;
+    width: 100%;
+    border-radius: 3px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-left: 32px;
+    padding-right: 32px;
+    border-radius: 30px;
+
+    .card-body {
+      padding: 0px !important;
+    }
+
+    .form-drop-down-field {
+      font-size: 1rem !important;
+      font-weight: 900 !important;
+      color: var(--form-field-text-color);
+      text-align: start;
+    }
+
+    ::ng-deep .form-drop-down-field .dropdown-btn {
+      border-radius: 20px !important;
+      border: none !important;
+      background-color: var(--form-field-bkg-color);
+      height: 60px;
+      padding: 0px 24px !important;
+      display: flex !important;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1rem;
+    }
+
+    ::ng-deep .multiselect-dropdown .selected-item {
+      max-width: 600px !important;
+    }
+
+    // no data available
+    ::ng-deep .dropdown-list li {
+      color: #a7a7a7;
+    }
+
+    // align text 
+    ::ng-deep .multiselect-item-checkbox div {
+      text-align: start;
+    }
+
+    // remove check box
+    ::ng-deep .multiselect-item-checkbox div:before {
+      display: none !important;
+    }
+
+    ::ng-deep .dropdown-multiselect__caret {
+      display: none !important;
+    }
+
+    .form-input-field {
+      border-radius: 20px !important;
+      border: none !important;
+      background-color: var(--form-field-bkg-color);
+      color: var(--form-field-text-color);
+      height: 60px !important;
+      width: 100% !important;
+      padding: 0px 24px !important;
+      display: flex !important;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1rem;
+    }
+
+    .form-input-field::placeholder {
+      color: var(--form-field-text-color);
+      opacity: 1;
+    }
+  }
+
+  .action-btn {
+    margin-top: 50px;
+    height: 45px !important;
+    width: 100%;
+    max-width: 120px;
+    border-radius: 15px;
+    background-color: var(--form-action-btn-color);
+    color: white;
+    font-weight: 700;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.0rem;
+
+    mdb-icon {
+      color: white;
+      margin-left: 5px;
+    }
+  }
+
+  .error_lbl {
+    color: var(--form-error-text-color);
+    font-size: 1.2rem;
+    font-weight: 500;
+    text-align: start;
+  }
+
+  .monthly_intstallment_lbl {
+    color: var(--monthly_intstallment_lbl-color);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .monthly_intstallment_number_lbl {
+    color: var(--monthly_intstallment_number_lbl-color);
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .monthly_intstallment_comment_lbl {
+    color: var(--monthly_intstallment_comment_lbl-color);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+}
+
+
+
+
+
+// 
+// 
+// SLIDER OVERRIDE
+// 
+// 
+
+$thumb-size: 30px;
+
+.slider-field-container {
+  .slider {
+    width: 100%;
+  }
+
+  .slider-label {
+    font-weight: 700;
+    font-size: 1.4rem;
+  }
+
+  .slider-value {
+    font-weight: 600;
+    font-size: 1.4rem;
+  }
+
+  ::ng-deep .slider {
+    .mat-slider-thumb {
+      background-color: #D73739 !important;
+      border: 5px solid #fff;
+      width: $thumb-size !important;
+      height: $thumb-size !important;
+      right: -1*$thumb-size/2;
+      bottom: -1*$thumb-size/2;
+      transform: scale(1);
+    }
+
+    .mat-slider-thumb-label {
+      background-color: #D73739 !important;
+    }
+
+    .mat-slider-wrapper {
+      height: 10px !important;
+    }
+
+    .mat-slider-track-wrapper {
+      height: 100% !important;
+      border-radius: 20px !important;
+      border: 1px solid #CBCBCB;
+    }
+
+    .mat-slider-track-background {
+      background-color: #E1E1E1;
+      height: 100% !important;
+    }
+
+    .mat-slider-track-fill {
+      background-color: #D73739;
+      height: 100% !important;
+    }
+  }
+
+}
+
+// 
+// 
+// Radio override
+// 
+// 
+
+.radio-field-container {
+
+  .slider-label {
+    font-weight: 700;
+    font-size: 1.4rem;
+  }
+
+  ::ng-deep mat-radio-group{
+
+    mat-radio-button{
+      margin-top: 16px;
+      margin-inline-start: 5px;
+      margin-inline-end: 50px;
+    }
+
+    .mat-radio-outer-circle{
+      background-color: #CECFD1;
+      border: none !important;
+    }
+    .mat-radio-inner-circle {
+      background-color: #D73739;
+    }
+    .mat-radio-label-content {
+      font-weight: 500;
+      font-size: 1.2rem;
+    }
+  }
+}
+
+.half-circle {
+  width: 200px;
+  height: 100px;
+  border-radius: 100px 100px 0 0;
+  // background-color: red;
+  border: 10px solid #D73739;
+  border-bottom: none;
+
+}   
+
+.installment-result{
+  margin-top: 60px;
+  overflow: auto;
+  position: relative;
+
+  .installment-bar{
+    // width: auto;
+    // height: 160px;
+    width: 100%;
+    max-height: 160px;
+  }
+  .data-holder{
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .lbl{
+    color: #D73739;
+    font-weight: 900;
+    font-size: 35px;
+    // font-size: 25.5vw;
+    text-align: center;
+    line-height: 100%;
+  }
+  .sub-lbl{
+    margin-top: 0px;
+    font-weight: 500;
+    font-size: 16px;
+
+  }
+
+  .installment-fees-container{
+    background-color: transparent;
+    min-width: 150px;
+    padding: 5px 0px 10px 0px;
+    margin-bottom: 12px;
+
+    .value{
+      color: #D73739;
+      font-weight: 900;
+      font-size: 25px;
+      // font-size: 25.5vw;
+      text-align: center;
+
+    }
+    .property{
+      margin-top: -9px;
+      color: #000;
+      font-weight: 500;
+      font-size: 10px;
+      // font-size: 25.5vw;
+      text-align: center;
+
+    }
+
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .installment_section {
+    background-attachment: initial !important;
+  }
+}

@@ -1,0 +1,190 @@
+<!-- 
+
+Booking
+
+ -->
+
+<div class="booking_section" [style]=" util.deviceType == 'mobile' ? 'background-attachment: inital; background-size: cover;':'background-attachment: fixed;' ">
+
+  <div class="container">
+
+    <div class="row">
+
+
+      <!--  
+      <div class="col-md-6">
+        <div class="container">
+          <img class="banner-image" src="assets/imgs/images1/vovlo-hatch.png">
+        </div>
+      </div>
+      -->
+
+      <div class="col-md-12" >
+        <div class="overlay"></div>
+
+        <div class="section-title">{{util.translate('BOOK TEST DRIVE')}}</div>
+        <div class="section-title">{{util.translate('EXPERIENCE')}}</div>
+    
+        <div class="form-container" style="margin-top: 10px;">
+
+          <!--  -->
+          <!-- FORM -->
+          <!--  -->
+          <div class="row">
+
+            <div class="row col-12 mt-5 mb-3">
+              <div class="col-6" >
+                <!-- <h2 class="search_title_lbl">{{util.translate("key")}}</h2> -->
+                <div class="form-group">
+                  <input [(ngModel)]="firstname" type="text" [placeholder]="util.translate('First Name')"
+                    name="firstname" #full_name="ngModel" spellcheck="false" autocapitalize="off" required
+                    [ngModelOptions]="{standalone: true}" class="form-input-field">
+                  <!-- <p [hidden]="full_name.valid || submitted == false" class="redAlert">
+                {{util.translate('First Name is required')}}
+              </p> -->
+                </div>
+              </div>
+
+              <div class="col-6 pr-0" >
+                <!-- <h2 class="search_title_lbl">{{util.translate("key")}}</h2> -->
+                <div class="form-group">
+                  <input [(ngModel)]="lastname" type="text" [placeholder]="util.translate('Last Name')" name="lastname"
+                    #full_name="ngModel" spellcheck="false" autocapitalize="off" required
+                    [ngModelOptions]="{standalone: true}" class="form-input-field">
+                  <!-- <p [hidden]="full_name.valid || submitted == false" class="redAlert">
+                {{util.translate('First Name is required')}}
+              </p> -->
+                </div>
+              </div>
+
+            </div>
+
+            <!-- 
+            <div class="col-lg-6 col-md-6 col-sm-12 px-1">
+              <div class="form-group">
+                <ng-multiselect-dropdown class="form-drop-down-field" [placeholder]="util.translate('Car Brand')"
+                  maxHeight="100" [data]="brandsList" [(ngModel)]="selectedbrands" [settings]="{
+                            position: 'top', autoPosition: false ,
+                            singleSelection: true,
+                            idField: 'id',
+                            textField:  this.lng === 'ar' ? 'title_ar' : 'title_en',
+                            selectAllText: 'Select All',
+                            unSelectAllText: 'UnSelect All',
+                            allowSearchFilter: true,
+                            closeDropDownOnSelection: true
+                          }" (onSelect)="OnselectBrand($event)" (onDeSelect)="OnselectBrand($event)"
+                  (onSelectAll)="OnselectBrand($event)">
+                </ng-multiselect-dropdown>
+              </div>
+            </div>
+             -->
+
+            <!--  
+            <div class="col-lg-6 col-md-6 col-sm-12 px-1">
+              <div class="form-group">
+                <ng-multiselect-dropdown class="form-drop-down-field" [placeholder]="util.translate('Car Model')"
+                  maxHeight="100" [data]="modelsList" [(ngModel)]="selectedModels" [settings]="{
+                            singleSelection: true,
+                            idField: 'id',
+                            textField:  this.lng === 'ar' ? 'title_ar' : 'title_en',
+                            selectAllText: 'Select All',
+                            unSelectAllText: 'UnSelect All',
+                            allowSearchFilter: true,
+                            closeDropDownOnSelection: true
+                          }" (onSelect)="OnselectModel($event)" (onDeSelect)="OnselectModel($event)"
+                  (onSelectAll)="OnselectModel($event)">
+                </ng-multiselect-dropdown>
+              </div>
+            </div>
+            -->
+
+            <div class="col-6 pt-3">
+              <label class="code" style="border: none !important; font-size: 16px; margin-inline-start: 8px;">{{util.translate("Code")}}</label>
+
+              <!-- <h2 class="search_title_lbl">{{util.translate("key")}}</h2> -->
+              <div class="form-group d-flex align-item-center">
+                <label class="code">+962-</label>
+                <input [(ngModel)]="phone" type="text" [placeholder]="util.translate('Phone Number')" name="phone"
+                  #full_name="ngModel" spellcheck="false" autocapitalize="off" required
+                  [ngModelOptions]="{standalone: true}" class="form-input-field">
+                <!-- <p [hidden]="full_name.valid || submitted == false" class="redAlert">
+                {{util.translate('First Name is required')}}
+              </p> -->
+              </div>
+            </div>
+
+            <div class="col-6 d-flex d-md-none"></div>
+
+            <div class="col-6  mt-5">
+              <div class="form-group">
+                <ng-multiselect-dropdown class="form-drop-down-field" [placeholder]="util.translate('Car Type')"
+                  maxHeight="100" [data]="carsList" [(ngModel)]="selectedCars" [settings]="{
+                            singleSelection: true,
+                            idField: 'id',
+                            textField:  this.lng === 'ar' ? 'title_ar' : 'title_en',
+                            selectAllText: 'Select All',
+                            unSelectAllText: 'UnSelect All',
+                            allowSearchFilter: true,
+                            closeDropDownOnSelection: true
+                          }">
+                </ng-multiselect-dropdown>
+              </div>
+            </div>
+
+            <div class="col-6 d-flex flex-column d-md-none"></div>
+
+            <div class="col-6 my-5">
+            <label class="date-picker-label">{{util.translate("Prefered Date")}}</label>
+            <mat-form-field class="col-6 px-1" floatLabel="always"  [color]="'#fff'">
+                <mat-label></mat-label>
+                <input matInput [matDatepicker]="datepicker" placeholder="DD/MM/YY" (dateChange)="updateDate($event)">
+                <mat-datepicker-toggle matSuffix [for]="datepicker"></mat-datepicker-toggle>
+                <mat-datepicker #datepicker></mat-datepicker>
+              </mat-form-field>
+            </div>
+
+            <div class="col-6"></div>
+
+
+            <!--  
+            <div class="col-lg-6 col-md-6 col-sm-12 px-1 my-2">
+              <div class="form-group">
+                <input [(ngModel)]="email" type="text" [placeholder]="util.translate('Email')" name="down_payment"
+                  #full_name="ngModel" spellcheck="false" autocapitalize="off" required
+                  [ngModelOptions]="{standalone: true}" class="form-input-field">
+            
+              </div>
+            </div>
+             -->
+
+            <div [class]=" util.deviceType == 'mobile' ? 'col-12 animate d-flex flex-row justify-content-start' : 'col-12 animate d-flex flex-row justify-content-end'" 
+            [style]="util.deviceType == 'mobile' ? 'margin-top: 150px;' : 'margin-top: 50px;'">
+              <div class="action-btn" (click)="onActionBtnClicked()">
+                <!-- <mdb-icon fas icon="search"></mdb-icon> -->
+                {{ util.translate('SEND ENQUIRY') }}
+              </div>
+            </div>
+          </div>
+
+          <!--  -->
+          <!-- DISPLAY ERRORS -->
+          <!--  -->
+          <div *ngIf="formErrors != null && formErrors.length > 0" class="container my-3">
+            <p *ngFor="let item of formErrors" class="error_lbl"> * {{ item }}</p>
+          </div>
+
+          <!--  -->
+          <!-- DISPLAY RESPONSE -->
+          <!--  -->
+          <div *ngIf="formResponse" class="container">
+            <!-- <label class="response_lbl mb-1 mt-4"> {{formResponse}} </label> -->
+            <p class="response_lbl mb-4  mt-3">Sent Successfully. We 'll contact you shortly.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

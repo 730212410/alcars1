@@ -1,0 +1,250 @@
+
+label {
+  display: block;
+  margin: 0;
+}
+
+.back_image {
+  width: 100%;
+  height: 500px;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+
+  .overlay {
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    position: relative;
+    
+
+    .header_title {
+      color: white;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2rem;
+      font-weight: bold;
+    }
+  }
+}
+
+.white_div {
+  width: 105%;
+  height: 100px;
+  background: white;
+  margin-top: -50px;
+  transform: rotate(-3deg);
+}
+
+.rest_container {
+  padding-top: 40px;
+  text-align: start;
+
+  .bold_lbl {
+    font-size: 1.87rem;
+    font-weight: bold;
+  }
+
+  .product_div {
+    padding-bottom: 20px;
+
+    .pro_col {
+      padding: 0px 15px;
+      margin-top: 25px;
+
+      .pro_div {
+        background: #56585b;
+        // border: 2px solid lightgrey;
+        border-radius: 30px;
+        overflow: hidden;
+
+        .rest_img {
+          width: 100%;
+          height: 420px;
+
+          .overlay {
+            margin-inline-start: 30px;
+            height: 30px;
+            width: 200px;
+            background: #AD2D2E;
+            padding: 10px 75px 10px 75px;
+            text-align: center;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius:10px;
+
+            .date {
+              color: white;
+              font-weight: bold;
+              font-size: 1.2rem;
+              text-align: center;
+              margin-inline-start: 2px;
+              margin-inline-end: 2px;
+            }
+
+            .month {
+              color: white;
+              font-weight: bold;
+              font-size: 1.5rem;
+              text-align: center;
+            }
+          }
+        }
+
+        .content_div {
+          padding: 40px 22px 35px 22px;
+          display: flex;
+          flex-direction: column;
+          justify-content: start;
+          align-items: start;
+
+          .pro_name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: start;
+            color: white;
+          }
+
+          .addr {
+            margin-top: 16px;
+            margin-bottom: 30px !important;
+            font-size: 1rem;
+            color: rgb(225, 225, 225);
+            font-weight: 600;
+            text-align: start;
+          }
+
+          .service_flex {
+            margin-top: 10px;
+            display: flex;
+            justify-content: start;
+            align-items: start;
+            color: #3D3A3B;
+            background-color: #fff;
+            padding: 10px 30px 10px 30px;
+            border-radius: 100px;
+            font-weight: 800;
+            font-size: 1.1rem;
+
+            label {
+              margin-right: 10px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// 
+// 
+// 
+
+.blog-section {
+ 
+
+  .item_div {
+    padding-bottom: 20px;
+    position: relative;
+
+    .pro_col {
+      padding: 0px 15px;
+      margin-top: 25px;
+
+      .pro_div {
+        background: #56585b;
+        // border: 2px solid lightgrey;
+        border-radius: 30px;
+        overflow: hidden;
+
+        .rest_img {
+          width: 100%;
+          height: 420px;
+
+          .overlay {
+            margin-inline-start: 30px;
+            height: 30px;
+            width: 200px;
+            background: #AD2D2E;
+            padding: 10px 75px 10px 75px;
+            text-align: center;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius:10px;
+
+            .date {
+              color: white;
+              font-weight: bold;
+              font-size: 1.2rem;
+              text-align: center;
+              margin-inline-start: 2px;
+              margin-inline-end: 2px;
+            }
+          }
+        }
+
+        .content_div {
+          padding: 40px 22px 35px 22px;
+          display: flex;
+          flex-direction: column;
+          justify-content: start;
+          align-items: start;
+
+          .pro_name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: start;
+            color: white;
+          }
+
+          .addr {
+            margin-top: 16px;
+            margin-bottom: 30px !important;
+            font-size: .7rem;
+            color: rgb(225, 225, 225);
+            font-weight: 600;
+            text-align: start;
+
+            p {
+              margin: 0px !important;
+            }
+          }
+
+          .details_flex {
+            margin-top: 10px;
+            display: flex;
+            justify-content: start;
+            align-items: start;
+            color: #3D3A3B;
+            background-color: #fff;
+            padding: 10px 30px 10px 30px;
+            border-radius: 100px;
+            font-weight: 800;
+            font-size: 1.1rem;
+
+            label {
+              margin-right: 10px;
+            }
+          }
+        }
+      }
+    }
+
+    .all_items {
+      position: absolute;
+      font-size: 1.87rem;
+      right: -35px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #93959f;
+    }
+  }
+}

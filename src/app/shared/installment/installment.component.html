@@ -1,0 +1,288 @@
+<!-- 
+
+INSTALLMENT
+
+ -->
+
+<div class="installment_section">
+  <div class="container">
+
+    <label class="section-title">{{util.translate('Calculate your car')}}</label>
+    <label class="section-title2">{{util.translate('Installment')}}</label>
+
+    <div class="row">
+      <div class="col-md-6">
+        <div class="slider-field-container" style="margin-top: 50px;">
+          <div class="row d-flex justify-content-between px-4">
+            <label class="slider-label">{{util.translate('Vehicle Price')}}</label>
+            <label class="slider-value">{{vehiclePriceSliderValue | number}}</label>
+          </div>
+          <mat-slider class="slider" [disabled]="false" [invert]="false" [max]="50000" [min]="10000" [step]="1000"
+            [(ngModel)]="vehiclePriceSliderValue" (input)="vehiclePriceSliderValue = $event.value" [vertical]="false">
+          </mat-slider>
+        </div>
+    
+        <div class="slider-field-container mt-3">
+          <div class="row d-flex justify-content-between px-4">
+            <label class="slider-label">{{util.translate('Funding Ratio')}}</label>
+            <label class="slider-value">{{fundingRatioSliderValue}} %</label>
+          </div>
+          <mat-slider class="slider" [disabled]="false" [invert]="false" [max]="100" [min]="25" [step]="1"
+            [(ngModel)]="fundingRatioSliderValue" (input)="fundingRatioSliderValue = $event.value" [vertical]="false">
+          </mat-slider>
+        </div>
+    
+        <div class="slider-field-container mt-3">
+          <div class="row d-flex justify-content-between px-4">
+            <label class="slider-label">{{util.translate('Duration (Years)')}}</label>
+            <label class="slider-value">{{durationSliderValue}}</label>
+          </div>
+          <mat-slider class="slider" [disabled]="false" [invert]="false" [max]="8" [min]="1" [step]="1"
+            [(ngModel)]="durationSliderValue" (input)="durationSliderValue = $event.value" [vertical]="false">
+          </mat-slider>
+        </div>
+    
+        <div class="slider-field-container mt-3 d-none">
+          <div class="row d-flex justify-content-between px-4">
+            <label class="slider-label">{{util.translate('Interest Rate')}}</label>
+            <label class="slider-value">{{interestSliderValue}} %</label>
+          </div>
+          <mat-slider class="slider" [disabled]="true" [invert]="false" [max]="10" [min]="7" [step]="1"
+            [(ngModel)]="interestSliderValue" (input)="interestSliderValue = $event.value" [vertical]="false">
+          </mat-slider>
+        </div>
+    
+        <div class="radio-field-container mt-3">
+          <div class="row d-flex justify-content-between px-4">
+            <label class="slider-label">{{util.translate('The Funding Agency')}}</label>
+          </div>
+    
+          <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group"
+            [(ngModel)]="selectedFundingAgency">
+            <mat-radio-button *ngFor="let fundingAgency of fundingAgenciesList" class="example-radio-button"
+              [value]="fundingAgency.value">{{ this.lng === 'ar' ? fundingAgency.title_ar :
+              fundingAgency.title_en}}</mat-radio-button>
+          </mat-radio-group>
+    
+        </div>
+    
+        <div class="col-lg-12 col-md-12 col-sm-12 animate d-flex flex-row justify-content-center">
+          <div class="action-btn" (click)="onActionBtnClicked()">
+            {{ util.translate('Calculate') }}
+          </div>
+        </div>
+    
+        <!--  -->
+        <!-- DISPLAY ERRORS -->
+        <!--  -->
+        <div *ngIf="formErrors != null && formErrors.length > 0" class="container my-3">
+          <p *ngFor="let item of formErrors" class="error_lbl"> * {{ item }}</p>
+        </div>
+      </div>
+      <div class="col-md-6 d-flex flex-column justify-content-center" [style]="util.deviceType == 'mobile' ? 'transform: scale(1)' : 'transform: scale(1.2)'">
+        <div *ngIf="monthlyInstallment > 0" id="installment-result" class="installment-result d-flex justify-content-center mb-5">
+
+          <div class="row">
+            <div class="col-7">
+              <img class="installment-bar mt-5" [src]="'assets/installment-bar.png'" onError="this.src='assets/icon.png'">
+              <div class="data-holder d-flex flex-column justify-content-center align-items-center" >
+                <label class="lbl"> {{ monthlyInstallment }} {{util.currency()}}</label>
+                <label class="sub-lbl"> {{ util.translate('Per Month')}}</label>
+              </div>
+            </div>
+            <div class="col-5">
+              <div class="card installment-fees-container">
+                <label class="value"> 100-300 </label>
+                <label class="property"> {{util.translate('Transfer Of Ownership')}}</label>
+              </div>
+              <div class="card installment-fees-container">
+                <label class="value"> 300-500 </label>
+                <label class="property"> {{util.translate('Insurance')}}</label>
+              </div>
+              <div class="card installment-fees-container">
+                <label class="value"> 70-200 </label>
+                <label class="property"> {{util.translate('Foreclosure Transaction')}}</label>
+              </div>
+              <div class="card installment-fees-container">
+                <label class="value"> 200-350 </label>
+                <label class="property"> {{util.translate('Bank Stamps')}}</label>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+
+    <!--  -->
+    <!-- DISPLAY RESPONSE -->
+    <!--  -->
+    <div *ngIf="monthlyInstallment > 0" class="container d-none">
+      <label class="monthly_intstallment_lbl mb-1 mt-4">Total Monthly Installment : <span
+          class="monthly_intstallment_number_lbl">{{ monthlyInstallment }} </span> {{util.currency()}}/Month</label>
+      <p class="monthly_intstallment_comment_lbl mb-4"> Note: This is the official price of the car, and this
+        result is approximate and may differ depending on the interest of the bank and the nature of the
+        installment system, and to get the best prices and systems that suit you, you can contact us on: 7777
+      </p>
+    </div>
+
+    <!-- <div class="half-circle"></div>         -->
+ 
+
+    <div class="row d-none">
+
+      <div class="col-md-6" *ngIf=" selectedTheme.name != 'home4' ">
+        <div class="container">
+          <!-- <img class="banner-image" src="assets/imgs/images1/audia.png"> -->
+          <!-- <img class="banner-image" src="assets/imgs/images1/vovlo-smoke.png"> -->
+        </div>
+      </div>
+
+      <div class="col-md-3" *ngIf=" selectedTheme.name == 'home4' ">
+
+      </div>
+
+      <div class="col-md-12">
+        <div class="form-container">
+
+          <!--  -->
+          <!-- FORM -->
+          <!--  -->
+          <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-12 px-1">
+              <!-- <h2 class="search_title_lbl">{{util.translate("key")}}</h2> -->
+              <div class="form-group">
+                <ng-multiselect-dropdown class="form-drop-down-field" [placeholder]="util.translate('Car Brand')"
+                  maxHeight="100" [data]="brandsList" [(ngModel)]="selectedbrands" [settings]="{
+                            position: 'top', autoPosition: false ,
+                            singleSelection: true,
+                            idField: 'id',
+                            textField:  this.lng === 'ar' ? 'title_ar' : 'title_en',
+                            selectAllText: 'Select All',
+                            unSelectAllText: 'UnSelect All',
+                            allowSearchFilter: true,
+                            closeDropDownOnSelection: true
+                          }" (onSelect)="OnselectBrand($event)" (onDeSelect)="OnselectBrand($event)"
+                  (onSelectAll)="OnselectBrand($event)">
+                </ng-multiselect-dropdown>
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 col-sm-12 px-1">
+              <!-- <h2 class="search_title_lbl">{{util.translate("key")}}</h2> -->
+              <div class="form-group">
+                <ng-multiselect-dropdown class="form-drop-down-field" [placeholder]="util.translate('Car Model')"
+                  maxHeight="100" [data]="modelsList" [(ngModel)]="selectedModels" [settings]="{
+                            singleSelection: true,
+                            idField: 'id',
+                            textField:  this.lng === 'ar' ? 'title_ar' : 'title_en',
+                            selectAllText: 'Select All',
+                            unSelectAllText: 'UnSelect All',
+                            allowSearchFilter: true,
+                            closeDropDownOnSelection: true
+                          }" (onSelect)="OnselectModel($event)" (onDeSelect)="OnselectModel($event)"
+                  (onSelectAll)="OnselectModel($event)">
+                </ng-multiselect-dropdown>
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 col-sm-12 px-1">
+              <!-- <h2 class="search_title_lbl">{{util.translate("key")}}</h2> -->
+              <div class="form-group">
+                <ng-multiselect-dropdown class="form-drop-down-field" [placeholder]="util.translate('Car Category')"
+                  maxHeight="100" [data]="carsList" [(ngModel)]="selectedCars" [settings]="{
+                            singleSelection: true,
+                            idField: 'id',
+                            textField:  this.lng === 'ar' ? 'title_ar' : 'title_en',
+                            selectAllText: 'Select All',
+                            unSelectAllText: 'UnSelect All',
+                            allowSearchFilter: true,
+                            closeDropDownOnSelection: true
+                          }">
+                </ng-multiselect-dropdown>
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 col-sm-12 px-1">
+              <!-- <h2 class="search_title_lbl">{{util.translate("select Car Model")}}</h2> -->
+              <div class="form-group">
+                <ng-multiselect-dropdown class="form-drop-down-field" [placeholder]="util.translate('Months')"
+                  maxHeight="100" [data]="monthsList" [(ngModel)]="selectedMonths" [settings]="{
+                          singleSelection: true,
+                          idField: 'value',
+                          textField:  this.lng === 'ar' ? 'title_ar' : 'title_en',
+                          selectAllText: 'Select All',
+                          unSelectAllText: 'UnSelect All',
+                          allowSearchFilter: true,
+                          closeDropDownOnSelection: true
+                        }">
+                </ng-multiselect-dropdown>
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 col-sm-12 px-1">
+              <!-- <h2 class="search_title_lbl">{{util.translate("select Car Model")}}</h2> -->
+              <div class="form-group">
+                <ng-multiselect-dropdown class="form-drop-down-field" [placeholder]="util.translate('Job')"
+                  maxHeight="100" [data]="jobsList" [(ngModel)]="selectedJobs" [settings]="{
+                        singleSelection: true,
+                        idField: 'value',
+                        textField:  this.lng === 'ar' ? 'title_ar' : 'title_en',
+                        selectAllText: 'Select All',
+                        unSelectAllText: 'UnSelect All',
+                        allowSearchFilter: true,
+                        closeDropDownOnSelection: true
+                      }">
+                </ng-multiselect-dropdown>
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 col-sm-12 px-1">
+              <!-- <h2 class="search_title_lbl">{{util.translate("key")}}</h2> -->
+              <div class="form-group">
+                <input [(ngModel)]="downPayment" type="text" [placeholder]="util.translate('Down Payment')"
+                  name="down_payment" #full_name="ngModel" spellcheck="false" autocapitalize="off" required
+                  [ngModelOptions]="{standalone: true}" class="form-input-field">
+                <!-- <p [hidden]="full_name.valid || submitted == false" class="redAlert">
+                {{util.translate('First Name is required')}}
+              </p> -->
+              </div>
+            </div>
+
+            <div class="col-lg-12 col-md-12 col-sm-12 animate d-flex flex-row justify-content-center">
+              <div class="action-btn" (click)="onActionBtnClicked()">
+                <!-- <mdb-icon fas icon="search"></mdb-icon> -->
+                {{ util.translate('Calculate Installments') }}
+              </div>
+            </div>
+          </div>
+
+          <!--  -->
+          <!-- DISPLAY ERRORS -->
+          <!--  -->
+          <div *ngIf="formErrors != null && formErrors.length > 0" class="container my-3">
+            <p *ngFor="let item of formErrors" class="error_lbl"> * {{ item }}</p>
+          </div>
+
+          <!--  -->
+          <!-- DISPLAY RESPONSE -->
+          <!--  -->
+          <div *ngIf="monthlyInstallment > 0" class="container ">
+            <label class="monthly_intstallment_lbl mb-1 mt-4">Total Monthly Installment : <span
+                class="monthly_intstallment_number_lbl">{{ monthlyInstallment }} </span>
+              {{util.currency()}}/Month</label>
+            <p class="monthly_intstallment_comment_lbl mb-4"> Note: This is the official price of the car, and this
+              result is approximate and may differ depending on the interest of the bank and the nature of the
+              installment system, and to get the best prices and systems that suit you, you can contact us on: 16166
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

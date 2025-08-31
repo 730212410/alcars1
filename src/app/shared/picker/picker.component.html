@@ -1,0 +1,105 @@
+<!-- 
+
+Picker
+
+ -->
+
+<div class="picker_section mx-auto">
+  <div class="container">
+
+    <label class="section-title">{{util.translate("Car") + " " +itemName}} </label>
+
+    <div class="row">
+
+      <div class="col-md-12" style="padding: 0px 8px !important;">
+        <div class="form-container">
+
+          <!--  -->
+          <!-- FORM -->
+          <!--  -->
+          <div class="row">
+            <div class="col-sm-12 px-1">
+              <!-- <h2 class="search_title_lbl">{{util.translate("key")}}</h2> -->
+              <div class="form-group">
+                <ng-multiselect-dropdown class="form-drop-down-field" [placeholder]="util.translate('Car Brand')"
+                  maxHeight="100" [data]="brandsList" [(ngModel)]="selectedbrands" [settings]="{
+                            position: 'top', autoPosition: false ,
+                            singleSelection: true,
+                            idField: 'id',
+                            textField:  this.lng === 'ar' ? 'title_ar' : 'title_en',
+                            selectAllText: 'Select All',
+                            unSelectAllText: 'UnSelect All',
+                            allowSearchFilter: true,
+                            closeDropDownOnSelection: true
+                          }" (onSelect)="OnselectBrand($event)" (onDeSelect)="OnselectBrand($event)"
+                  (onSelectAll)="OnselectBrand($event)">
+                </ng-multiselect-dropdown>
+              </div>
+            </div>
+
+            <div class=" col-sm-12 px-1">
+              <!-- <h2 class="search_title_lbl">{{util.translate("key")}}</h2> -->
+              <div class="form-group">
+                <ng-multiselect-dropdown class="form-drop-down-field" [placeholder]="util.translate('Car Model')"
+                  maxHeight="100" [data]="modelsList" [(ngModel)]="selectedModels" [settings]="{
+                            singleSelection: true,
+                            idField: 'id',
+                            textField:  this.lng === 'ar' ? 'title_ar' : 'title_en',
+                            selectAllText: 'Select All',
+                            unSelectAllText: 'UnSelect All',
+                            allowSearchFilter: true,
+                            closeDropDownOnSelection: true
+                          }" (onSelect)="OnselectModel($event)" (onDeSelect)="OnselectModel($event)"
+                  (onSelectAll)="OnselectModel($event)">
+                </ng-multiselect-dropdown>
+              </div>
+            </div>
+
+            <div class="col-sm-12 px-1">
+              <!-- <h2 class="search_title_lbl">{{util.translate("key")}}</h2> -->
+              <div class="form-group">
+                <ng-multiselect-dropdown class="form-drop-down-field" [placeholder]="util.translate('Car')"
+                  maxHeight="100" [data]="carsList" [(ngModel)]="selectedCars" [settings]="{
+                            singleSelection: true,
+                            idField: 'id',
+                            textField:  this.lng === 'ar' ? 'title_ar' : 'title_en',
+                            selectAllText: 'Select All',
+                            unSelectAllText: 'UnSelect All',
+                            allowSearchFilter: true,
+                            closeDropDownOnSelection: true
+                          }">
+                </ng-multiselect-dropdown>
+              </div>
+            </div>
+
+
+            <div class="col-lg-12 col-md-12 col-sm-12 animate d-flex flex-row justify-content-center">
+              <div class="action-btn" (click)="onActionBtnClicked()">
+                <!-- <mdb-icon fas icon="search"></mdb-icon> -->
+                {{ util.translate('Compare') }}
+              </div>
+            </div>
+          </div>
+
+          <!--  -->
+          <!-- DISPLAY ERRORS -->
+          <!--  -->
+          <div *ngIf="formErrors != null && formErrors.length > 0" class="container my-3">
+            <p *ngFor="let item of formErrors" class="error_lbl"> * {{ item }}</p>
+          </div>
+
+          <!--  -->
+          <!-- DISPLAY RESPONSE -->
+          <!--  -->
+          <div *ngIf="formResponse" class="container">
+            <!-- <label class="response_lbl mb-1 mt-4"> {{formResponse}} </label> -->
+            <p class="response_lbl mb-4  mt-3"> Successful.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

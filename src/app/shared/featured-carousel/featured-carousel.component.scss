@@ -1,0 +1,299 @@
+.featured_section {
+  padding-top: 20px;
+  // padding-bottom: 30px;
+  background: var(--section-bkg-color);
+  text-align: start;
+
+  .section-title {
+    font-weight: 700 !important;
+    font-size: 2rem;
+    text-align: center;
+    // width: 100%;
+    // padding: 32px;
+    // color: #0A1A2A;
+    color: var(--section-title-color);
+  }
+
+  .see-all-label {
+    font-weight: 400 !important;
+    font-size: 1.125rem;
+    text-align: center;
+    color: var(--section-title-color);
+    // text-decoration:underline;
+    opacity: .5;
+  }
+
+  .see-all-label:hover {
+    opacity: 1;
+  }
+
+  .categories-section {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    // height: 50px;
+    flex-wrap: wrap;
+
+    .item-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      // margin: 0px 24px 10px;
+
+      .item-title-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 16px;
+        margin-bottom: 8px;
+
+
+        label {
+          font-weight: 600;
+          color: #757575;
+          font-size: 18px;
+          text-align: center;
+          width: 100%;
+          margin-top: 6px;
+          padding: 0px 16px 10px;
+          border-bottom: 1px solid #D8D8D8;
+        }
+
+        c-badge {
+          margin-left: 15px;
+        }
+      }
+    }
+  }
+
+  .selected-color-lbl {
+    font-weight: 800 !important;
+    color: #222 !important;
+    font-size: 18px !important;
+    padding: 0px 16px 10px;
+    border-bottom: 2px solid #000 !important;
+  }
+
+  .carousel-cell {
+    padding: 10px 16px;
+    border-radius: 30px;
+    box-shadow: 0 10px 40px 0px rgba(38, 40, 64, .2);
+  }
+
+  .carousel-cell:nth-child(odd) {
+    // background-color: #56585b;
+  }
+
+  .carousel-cell:nth-child(even) {
+    // background-color: #221f1f;
+  }
+
+  .item-title {
+    font-weight: 700 !important;
+    font-size: 1.3rem;
+    // padding: 20px;
+    // color: var(--item-title-color);
+    color: black;
+    text-align: center;
+  }
+
+  .item-type-title {
+    font-weight: 400 !important;
+    font-size: 1.1rem;
+    // padding: 20px;
+    color: var(--item-title-color);
+    opacity: .7;
+  }
+
+  .item-desc-title {
+    font-weight: 400 !important;
+    font-size: 1.2rem;
+    // padding: 20px;
+    color: var(--item-title-color);
+    margin: 20px 0px;
+    opacity: .6;
+  }
+
+
+  .item-price-holder {
+    margin: 16px 0px 0px;
+  }
+
+  .item-price {
+    margin-top: -5px;
+    color: #000;
+    font-weight: 700 !important;
+    font-size: 1.2rem;
+    text-align: start;
+    opacity: .9;
+  }
+
+  .item-price-title {
+    color: #000;
+    font-weight: 500 !important;
+    font-size: .7rem;
+    text-align: start;
+    opacity: .6;
+  }
+
+  .action-btn {
+    height: 35px !important;
+    border: none;
+    padding: 3px 20px;
+    width: 80%;
+    border-radius: 10px !important;
+    background-color: #e7e7e7;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    margin-top: 20px;
+    color: #000;
+    font-weight: 700;
+    font-size: 1.2rem;
+
+    mdb-icon {
+      color: white;
+      margin-left: 5px;
+    }
+  }
+
+  .item-image {
+    height: 150px !important;
+    // border-radius: px 0px 0px 0px;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    transition: transform 1s; /* Animation */
+  }
+
+  .item-image:hover{
+    transform: scale(1.1);
+  }
+
+  .icon-image {
+    width: 15px;
+    height: 15px;
+    margin-left: 5px;
+    margin-right: 5px;
+  }
+
+  .data-holder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    padding: 8px;
+  }
+
+  .data-holder:not(:first-child) {
+    border-left: 1px solid var(--feature-spacer-color);
+  }
+
+  .data-holder:not(:last-child) {
+    border-left: 1px solid var(--feature-spacer-color);
+    margin-right: -1px;
+  }
+
+  .feature-property {
+    font-weight: 800 !important;
+    font-size: 1.125rem;
+    color: var(--feature-property-color);
+  }
+
+  .feature-value {
+    font-weight: 400 !important;
+    font-size: 1.125rem;
+    color: #000000c5;
+    color: var(--feature-value-color);
+  }
+}
+
+::ng-deep .carousel-counter {
+  font-weight: 600 !important;
+  font-size: 20px !important;
+  top: calc(100% + 27px) !important;
+  left: calc(50% - 28px) !important;
+  right: auto !important;
+}
+
+::ng-deep .carousel-arrow {
+  top: calc(100% + 50px) !important;
+}
+
+
+.categories-dropdown {
+  display: none;
+  margin-bottom: 3rem;
+
+
+  .form-drop-down-field {
+    width: 200px !important;
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
+    color: #000;
+    // color: var(--form-field-text-color);
+    text-align: start;
+  }
+
+  ::ng-deep .form-drop-down-field .dropdown-btn {
+    // border-radius: 20px !important;
+    // border: none !important;
+    // background-color: var(--form-field-bkg-color);
+    height: 3.5rem !important;
+    width: 200px !important;
+    padding: 0px 24px !important;
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700 !important;
+    font-size: 1.25rem !important;
+    color: #000;
+    text-align: start;
+  }
+
+  ::ng-deep .multiselect-dropdown .selected-item {
+    max-width: 600px !important;
+  }
+
+  // no data available
+  ::ng-deep .dropdown-list li {
+    color: #a7a7a7;
+  }
+
+  // align text 
+  ::ng-deep .multiselect-item-checkbox div {
+    text-align: start;
+  }
+
+  // remove check box
+  ::ng-deep .multiselect-item-checkbox div:before {
+    display: none !important;
+  }
+
+  ::ng-deep .dropdown-multiselect__caret {
+    // display: none !important;
+    top: 25% !important;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .categories-section {
+    display: none !important;
+  }
+
+  .categories-dropdown {
+    display: block !important;
+  }
+}
+
+::ng-deep .carousel-container{
+  overflow: visible !important;
+}

@@ -1,0 +1,149 @@
+<div class="mini-header d-none" style="height: 30px; width: 100%; background-color: #111;">
+  <div class="container h-100" style="padding:0px 50px 0px 20px !important;">
+    <div class="d-flex justify-content-between align-items-center h-100">
+      
+      <!-- Currency -->
+      <div dropdown>
+        <a dropdownToggle mdbWavesEffect type="button" class="nav-link dropdown-toggle waves-light" mdbWavesEffect>
+          {{ util.translate("Currency") }} ({{currency}}) <span class="caret"></span></a>
+        <div *dropdownMenu class="dropdown-menu dropdown dropdown-primary" role="menu">
+          <a  class="dropdown-item waves-light" mdbWavesEffect (click)="changeCurrency(item)"
+            *ngFor="let item of util.allCurrencies"> {{item.title_en}}
+          </a>
+        </div>
+      </div>
+
+      <!-- Other Details -->
+      <div class="other-details d-flex ">
+        <div class="d-flex align-items-center" mdbWavesEffect>
+          <mdb-icon fas icon="phone-volume"></mdb-icon>
+          <label>{{util.general.mobile}} </label>
+        </div>
+        <div class="d-flex align-items-center" mdbWavesEffect>
+          <mdb-icon fas icon="location"></mdb-icon>
+          <label>{{util.general.address}} </label>
+        </div>
+        <div class="d-flex align-items-center" mdbWavesEffect>
+          <mdb-icon fas icon="clock"></mdb-icon>
+          <label class="px-1">{{util.translate("Saturday - Thursday:")}} </label>
+          <label>{{util.translate("9:00AM - 9:00PM")}} </label>
+        </div>
+      </div>
+
+      <!-- Social Details -->
+      <div class="d-flex flex-column justify-content-center align-items-center social-details">
+        <div class="row">
+          <a [href]="util.facebook_link" target="_blank" rel="noopener noreferrer">
+            <mdb-icon class="copy-footer-icons" fab icon="facebook-f"></mdb-icon>
+          </a>
+          <a [href]="util.instagram_link" target="_blank" rel="noopener noreferrer">
+            <mdb-icon fab icon="instagram"></mdb-icon>
+          </a>
+          <a [href]="util.twitter_link" target="_blank" rel="noopener noreferrer">
+            <mdb-icon fab icon="twitter"></mdb-icon>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<header class="header-section">
+    <div class="header_items">
+
+      <div class="brand_items d-flex gap-0 align-items-center">
+
+        <a class="navbar-brand" (click)="goToIntro2()"> <!--class="navbar-brand"-->
+          <!-- <img src="assets/transparent.png" class="logo-img"> -->
+          <img
+            [src]="api.mediaURL +  (selectedTheme.properties['--logo-type'] == 'light' ? util.light_logo : util.dark_logo) "
+            onError="this.src='assets/icon.png'" class="logo-img mx-2">
+        </a>
+
+        <!-- <label *ngIf="false" class="state_lbl" (click)="util.publishModalPopup('location')"> {{getAddress()}} <mdb-icon
+            fas icon="angle-down">
+          </mdb-icon>
+        </label> -->
+
+        <!-- <a class="nav-link waves-light" mdbWavesEffect (click)="goToIntro2()">
+          <label [class.active]="activeTab == 'home'"> {{util.translate('Home')}} </label>
+        </a> -->
+
+        <a class="nav-link waves-light" mdbWavesEffect (click)="goToHome4()">
+          <label [class.active]="activeTab == 'home4'"> {{util.translate('Vehicles')}} </label> 
+          <mdb-icon class="mx-1" fas icon="angle-down"></mdb-icon>
+        </a>
+
+        <a class="nav-link waves-light" mdbWavesEffect (click)="goToWarranty()">
+          <label [class.active]="activeTab == 'home4'"> {{util.translate('Warranty')}} </label> 
+          <mdb-icon class="mx-1" fas icon="angle-down"></mdb-icon>
+        </a>
+
+        <a class="nav-link waves-light" mdbWavesEffect (click)="goToService()">
+          <label [class.active]="activeTab == 'service'"> {{util.translate('Service')}} </label>
+          <mdb-icon class="mx-1" fas icon="angle-down"></mdb-icon>
+        </a>
+
+        <a class="nav-link waves-light" mdbWavesEffect (click)="goToAbout()">
+          <label [class.active]="activeTab == 'about'"> {{util.translate('About Us')}} </label>
+          <mdb-icon class="mx-1" fas icon="angle-down"></mdb-icon>
+        </a> 
+
+        <!-- 
+
+        <a class="nav-link waves-light" mdbWavesEffect (click)="goToCalculator()">
+          <label [class.active]="activeTab == 'calculator'">{{util.translate('Calculator')}}</label>
+        </a>
+
+        <a class="nav-link waves-light" mdbWavesEffect (click)="goToBooking()">
+          <label [class.active]="activeTab == 'booking'">{{util.translate('Test Drive')}}</label>
+        </a>
+
+        <a class="nav-link waves-light" mdbWavesEffect (click)="goToCompare()">
+          <label [class.active]="activeTab == 'compare'"> {{util.translate('Compare')}} </label>
+        </a>
+
+        <a class="nav-link waves-light" mdbWavesEffect (click)="goToVideos()">
+          <label [class.active]="activeTab == 'videos'"> {{util.translate('Videos')}} </label>
+        </a>
+
+        <a class="nav-link waves-light" mdbWavesEffect (click)="goToblogs()">
+          <label [class.active]="activeTab == 'blog'"> {{util.translate('Blog')}} </label>
+        </a>
+
+       -->
+
+
+      </div>
+
+      <div class="otherLinks">
+
+      
+        <a [href]="'tel:+' +util.general.mobile" target="_blank" class="nav-link waves-light" mdbWavesEffect > <!--(click)="goToContact()"-->
+          <mdb-icon  class="mx-1" fas icon="phone"></mdb-icon>
+          <label [class.active]="activeTab == 'contact'"> {{ util.general.mobile }} </label>
+        </a>
+
+        <a href="https://wa.me/966536594000" target="_blank" class="nav-link waves-light" mdbWavesEffect > <!--(click)="goToContact()"-->
+          <mdb-icon class="mx-1" fab icon="whatsapp"></mdb-icon>
+          <label [class.active]="activeTab == 'contact'"> {{util.translate('0536594000')}} </label>
+        </a>
+
+
+        <div class="d-flex align-items-center mx-1">
+          <mdb-icon class="" fas icon="language"></mdb-icon>
+          <div dropdown>
+            <a dropdownToggle mdbWavesEffect type="button" class="nav-link dropdown-toggle waves-light" mdbWavesEffect>
+              {{selectedLanguage}} <span class="caret"></span></a>
+            <div *dropdownMenu class="dropdown-menu dropdown dropdown-primary" role="menu">
+              <a class="dropdown-item waves-light" mdbWavesEffect (click)="changeLanguage(item)"
+                *ngFor="let item of util.allLanguages"> {{item.name}}
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+</header>

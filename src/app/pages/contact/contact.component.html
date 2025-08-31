@@ -1,0 +1,173 @@
+<div class="header-bkg"></div>
+
+<div class="container">
+  <div class="row">
+    <div class="col-lg-12">
+
+      <div class="container card form-container">
+        <div class="head_title">
+          <label>{{util.translate('Contact Us')}} </label>
+        </div>
+
+        <div class="row">
+
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="modal_lbl">{{util.translate('First Name*')}}</label>
+              <input class="form-control" [(ngModel)]="contact.firstName" [ngModelOptions]="{standalone: true}"
+                [placeholder]="util.translate('Please enter your first name')">
+            </div>
+
+            <div class="form-group">
+              <label class="modal_lbl">{{util.translate('Email*')}}</label>
+              <input class="form-control" [(ngModel)]="contact.email" [ngModelOptions]="{standalone: true}"
+                [placeholder]="util.translate('email@domain.com')">
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="modal_lbl">{{util.translate('Last Name*')}}</label>
+              <input class="form-control" [(ngModel)]="contact.lastName" [ngModelOptions]="{standalone: true}"
+                [placeholder]="util.translate('Please enter your last name')">
+            </div>
+
+            <div class="form-group">
+              <label class="modal_lbl">{{util.translate('Phone')}}</label>
+              <input class="form-control" [(ngModel)]="contact.phone" [ngModelOptions]="{standalone: true}"
+                [placeholder]="util.translate('Phone Number')">
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="modal_lbl">{{util.translate('Comment')}}</label>
+              <textarea class="form-control" rows="5" [(ngModel)]="contact.message"
+                [placeholder]="util.translate('Enter your Message..')"></textarea>
+            </div>
+            <button type="button" mdbWavesEffect mdbBtn class="btn" (click)="submit()">{{util.translate('Submit')}}
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="row details-container">
+        <div class="col-md-5 tab-view">
+
+          <div class="tab-bar d-flex">
+            <div class="bkg d-flex"></div>
+
+            <div class="item-container" (click)="openServiceTab()">
+              <label [class]="selectedTab == 'service' ? 'selected-tab': ''">
+                {{ util.translate('SERVICE HOURS')}}</label>
+            </div>
+
+            <div class="item-container" (click)="openSalesTab()">
+              <label [class]="selectedTab == 'sales' ? 'selected-tab': ''">
+                {{util.translate('SALES')}}</label>
+            </div>
+
+          </div>
+
+          <div class="tab-content">
+
+            <div *ngIf="selectedTab=='service'">
+
+              <div class="d-flex content-item">
+                <img [src]="'assets/contacticons/location.png'">
+                <div class="d-flex flex-column data">
+                  <label class="title">{{util.translate('Address')}}</label>
+                  <label class="sub-title">{{util.translate('AL-BAIADER')}}</label>
+                </div>
+              </div>
+
+              <div class="d-flex content-item">
+                <img [src]="'assets/contacticons/phone.png'">
+                <div class="d-flex flex-column data">
+                  <label class="title">{{util.translate('Phone')}}</label>
+                  <label class="sub-title">+962 791 115 382</label>
+                </div>
+              </div>
+
+              <div class="d-flex content-item">
+                <img [src]="'assets/contacticons/time.png'">
+                <div class="d-flex flex-column data">
+                  <label class="title">{{util.translate('Sales Hours')}}</label>
+                  <label class="sub-title">
+                    {{util.translate('Saturday – Thursday : 08:30AM – 05:00PM')}}</label>
+                  <label class="sub-title">
+                    {{util.translate('Friday : Closed')}}</label>
+                </div>
+              </div>
+
+            </div>
+
+            <div *ngIf="selectedTab=='sales'">
+
+              <div class="d-flex content-item">
+                <img [src]="'assets/contacticons/location.png'">
+                <div class="d-flex flex-column data">
+                  <label class="title">{{util.translate('Address')}}</label>
+                  <label class="sub-title">{{util.translate('AMMAN - KHALDA CIRCLE')}}</label>
+                </div>
+              </div>
+
+              <div class="d-flex content-item">
+                <img [src]="'assets/contacticons/phone.png'">
+                <div class="d-flex flex-column data">
+                  <label class="title">{{util.translate('Phone')}}</label>
+                  <label class="sub-title">+962 793 400 400</label>
+                </div>
+              </div>
+
+              <div class="d-flex content-item">
+                <img [src]="'assets/contacticons/time.png'">
+                <div class="d-flex flex-column data">
+                  <label class="title">{{util.translate('Sales Hours')}}</label>
+                  <label class="sub-title">
+                    {{util.translate('Saturday – Thursday : 08:30AM – 05:00PM')}}</label>
+                  <label class="sub-title">
+                    {{util.translate('Friday : Closed')}}</label>
+                </div>
+              </div>
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+        <div class="col-md-7">
+          <iframe loading="lazy"
+            src="https://maps.google.com/maps?q=XRWJ%2B7F9%2C%20Wasfi%20At-Tall%20St.%2C%20Amman&amp;t=m&amp;z=18&amp;output=embed&amp;iwloc=near"
+            title="XRWJ+7F9, Wasfi At-Tall St., Amman" aria-label="XRWJ+7F9, Wasfi At-Tall St., Amman"></iframe>
+        </div>
+
+      </div>
+
+
+    </div>
+
+    <div class="col-lg-6 d-none">
+      <div class="address_div" *ngIf="util.general && util.general.address">
+        <div class="flex_box">
+          <mdb-icon fas icon="home"></mdb-icon>
+          <label> {{util.general.address}}
+          </label>
+        </div>
+        <div class="flex_box">
+          <mdb-icon fas icon="phone-alt"></mdb-icon>
+          <label> {{util.general.mobile}} </label>
+        </div>
+        <div class="flex_box">
+          <mdb-icon fas icon="print"></mdb-icon>
+          <label for=""> {{util.general.email}} </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

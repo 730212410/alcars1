@@ -1,0 +1,271 @@
+<!-- 
+
+ITEMS QUERY
+ -->
+
+<div class="items-query-section">
+  <div class="container">
+    <div class="row">
+
+      <div class="col-md-6 d-none">
+        <div class="container">
+          <!-- <img class="banner-image" src="assets/imgs/images1/audia.png"> -->
+          <!-- <img class="banner-image" src="assets/imgs/images1/vovlo-smoke.png"> -->
+        </div>
+      </div>
+
+      <div class="col-md-12">
+        <div class="form-container">
+
+          <!--  -->
+          <!-- FORM -->
+          <!--  -->
+          <div class="row" [style]="util.deviceType == 'mobile' ? '' : 'margin: 20px 10%;'">
+            <div class="col-lg-3 col-md-3 col-sm-12 px-1">
+              <h2 class="form-input-field-label">{{util.translate("key")}}</h2>
+              <div class="form-group">
+                <ng-multiselect-dropdown class="form-drop-down-field" [placeholder]="util.translate('Car Brand')"
+                  maxHeight="100" [data]="brandsList" [(ngModel)]="selectedbrands" [settings]="{
+                            position: 'top', autoPosition: false ,
+                            singleSelection: true,
+                            idField: 'id',
+                            textField:  this.lng === 'ar' ? 'title_ar' : 'title_en',
+                            selectAllText: 'Select All',
+                            unSelectAllText: 'UnSelect All',
+                            allowSearchFilter: true,
+                            closeDropDownOnSelection: true
+                          }" (onSelect)="OnselectBrand($event)" (onDeSelect)="OnselectBrand($event)"
+                  (onSelectAll)="OnselectBrand($event)">
+                </ng-multiselect-dropdown>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-3 col-sm-12 px-1">
+              <h2 class="form-input-field-label">{{util.translate("key")}}</h2>
+              <div class="form-group">
+                <ng-multiselect-dropdown class="form-drop-down-field" [placeholder]="util.translate('Car Model')"
+                  maxHeight="100" [data]="modelsList" [(ngModel)]="selectedModels" [settings]="{
+                            singleSelection: true,
+                            idField: 'id',
+                            textField:  this.lng === 'ar' ? 'title_ar' : 'title_en',
+                            selectAllText: 'Select All',
+                            unSelectAllText: 'UnSelect All',
+                            allowSearchFilter: true,
+                            closeDropDownOnSelection: true
+                          }" (onSelect)="OnselectModel($event)" (onDeSelect)="OnselectModel($event)"
+                  (onSelectAll)="OnselectModel($event)">
+                </ng-multiselect-dropdown>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-3 col-sm-12 px-1">
+              <h2 class="form-input-field-label">{{util.translate("key")}}</h2>
+              <div class="form-group">
+                <ng-multiselect-dropdown class="form-drop-down-field" [placeholder]="util.translate('Car Type')"
+                  maxHeight="100" [data]="typesList" [(ngModel)]="selectedTypes" [settings]="{
+                            singleSelection: true,
+                            idField: 'id',
+                            textField:  this.lng === 'ar' ? 'title_ar' : 'title_en',
+                            selectAllText: 'Select All',
+                            unSelectAllText: 'UnSelect All',
+                            allowSearchFilter: true,
+                            closeDropDownOnSelection: true
+                          }">
+                </ng-multiselect-dropdown>
+              </div>
+            </div>
+
+            <div class="col-lg-2 col-md-2 col-sm-12 px-1">
+              <div class="form-group">
+                <h2 class="form-input-field-label">{{util.translate("key")}}</h2>
+                <ng-multiselect-dropdown class="form-drop-down-field" [placeholder]="util.translate('Year')"
+                  maxHeight="100" [data]="yearsList" [(ngModel)]="selectedYears" [settings]="{
+                          singleSelection: true,
+                          idField: 'value',
+                          textField:  'title',
+                          selectAllText: 'Select All',
+                          unSelectAllText: 'UnSelect All',
+                          allowSearchFilter: true,
+                          closeDropDownOnSelection: true
+                        }">
+                </ng-multiselect-dropdown>
+              </div>
+            </div>
+
+
+            <div
+              class="col-lg-1 col-md-1 col-sm-12 animate d-flex flex-row justify-content-center align-items-end px-1 form-group">
+              <div class="action-btn" (click)="onActionBtnClicked()">
+                <mdb-icon fas icon="search"></mdb-icon>
+                <!-- {{ util.translate('key') }} -->
+              </div>
+            </div>
+          </div>
+
+          <!--  -->
+          <!-- DISPLAY ERRORS -->
+          <!--  -->
+          <div *ngIf="formErrors != null && formErrors.length > 0" class="container my-3">
+            <p *ngFor="let item of formErrors" class="error_lbl"> * {{ item }}</p>
+          </div>
+
+          <!--  -->
+          <!-- DISPLAY Data -->
+          <!--  -->
+          <div *ngIf="itemsList.length > 0" class="container d-none" style="padding-bottom: 50px ;">
+            <div class="row">
+              <div class=" col-md-6 col-lg-4 my-2" *ngFor="let item of itemsList;let i = index">
+                <div class="item-card px-0 rounded overflow-hidden shadow-sm animate border"
+                  style="background-color: white;">
+
+                  <div class="item-image" (click)="onCarDetail(item.id)"
+                    [ngStyle]="{'background-image':'url('+api.mediaURL+item.images[0]+'),url(assets/placeholder.png)'}">
+                  </div>
+
+                  <h5 class="item-title">
+                    {{this.lng === 'ar' ? (item.title_ar.length>50)? (item.title_ar | slice:0:50)+'..':(item.title_ar) :
+                    (item.title_en.length>50)? (item.title_en | slice:0:50)+'..':(item.title_en) }}
+                  </h5>
+
+                  <div class="d-flex flex-row justify-content-center">
+                    <label class="item-price text-start">
+                      {{ util.getFormatedNumber(util.currency() == "JD" ? item.price_jd : item.price_usd) + " " + util.translate('SAR') }}
+                    </label>
+                  </div>
+
+                  <!-- 
+                        Features List
+                       -->
+                  <div class="carousel-cell col-lg-12 mb-3">
+                    <div class="container">
+                      <div class="row">
+                        <div *ngFor="let featureItem of item.features_data | slice:0:2;"
+                          class="col-12 d-flex flex-row align-items-center my-1">
+                          <img class="icon-image" src="/assets/imgs/check.png">
+                          <label class="feature-property"> {{ this.lng === 'ar' ? featureItem.title_ar :
+                            featureItem.title_en }} </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 
+                        SPECS List
+                       -->
+                  <div class="container features-list">
+                    <div class="row">
+
+                      <div class="col-lg-6 col-4 data-holder">
+                        <label class="feature-property">{{ util.translate('Horse Power') }}</label>
+                        <label class="feature-value"> {{ item.horse_power }} </label>
+                      </div>
+
+                      <div class="col-lg-6 col-4 data-holder">
+                        <label class="feature-property">{{ util.translate('Engine Capacity') }}</label>
+                        <label class="feature-value"> {{ item.engine_capacity }} cc </label>
+                      </div>
+
+                      <div class="col-lg-6 col-4 data-holder">
+                        <label class="feature-property">{{ util.translate('Max Speed') }}</label>
+                        <label class="feature-value"> {{ item.max_speed }} km/h </label>
+                      </div>
+
+                      <div class="col-lg-6 col-4 data-holder">
+                        <label class="feature-property">{{ util.translate('Year') }}</label>
+                        <label class="feature-value"> {{ item.year_of_manufacture }} </label>
+                      </div>
+
+                      <div class="col-lg-6 col-4 data-holder">
+                        <label class="feature-property">{{ util.translate('Fuel') }}</label>
+                        <label class="feature-value"> {{ item.litre_100km }} </label>
+                      </div>
+
+                      <div class="col-lg-6 col-4 data-holder">
+                        <label class="feature-property">{{ util.translate('Seats') }}</label>
+                        <label class="feature-value"> {{ item.seating_capacity }} </label>
+                      </div>
+
+                    </div>
+                  </div>
+   
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div  *ngIf="itemsList.length > 0" class="result container" style="padding-bottom: 50px ;">
+
+            <div class="row">
+              <div class=" col-md-6 col-lg-4 my-2" *ngFor="let item of itemsList;let i = index">
+                <div class="carousel-cell" (click)="onItemDetail(item.id)">
+                  <!--[style.direction]="this.lng === 'ar' ? 'rtl' : 'ltr' + ' !important;'"-->
+          
+                  <div class="item-image"
+                    [ngStyle]="{'background-image':'url('+api.mediaURL+item.images[0]+'),url(assets/placeholder.png)'}">
+                  </div>
+          
+                  <div class="container" style="padding:20px 28px;"
+                    [style.direction]=" this.lng === 'ar' ? 'rtl' : 'ltr' + ' !important;'">
+          
+                    <label class="item-title text-start">
+                      {{this.lng === 'ar' ? (item.title_ar.length>50)? (item.title_ar | slice:0:50)+'..':(item.title_ar) :
+                      (item.title_en.length>50)? (item.title_en | slice:0:50)+'..':(item.title_en) }}
+                    </label>
+          
+                    <div class="d-flex justify-content-start">
+                      <label class="item-type-title text-start">
+                        {{ item.year_of_manufacture }}
+                      </label>
+                      <label class="item-type-title text-start" style="padding:0px 10px">
+                        |
+                      </label>
+                      <label class="item-type-title text-start">
+                        {{ item.fuel_type > 0 ? this.lng === 'ar' ? fuelTypeList[item.fuel_type-1].title_ar : fuelTypeList[item.fuel_type-1].title_en  : '' }}
+                      </label>
+                    </div>
+          
+                    <label class="item-desc-title text-start">
+                      {{ util.translate("Experience the Ease Revolution") }}
+                    </label>
+          
+                    <div class="d-flex justify-content-start item-price-holder">
+                      <div class="d-flex flex-column justify-content-start">
+                        <label class="item-price text-start">
+                          {{ util.getFormatedNumber(util.currency() == "JD" ? item.price_jd : item.price_usd) + " " + util.translate('SAR') }}
+                        </label>
+                        <label class="item-price-title text-start">
+                          {{ util.translate("Price *") }}
+                        </label>
+                      </div>
+          
+                      <div class="d-flex flex-column justify-content-start ml-5">
+                        <label class="item-price text-start">
+                          {{ util.getFormatedNumber(util.currency() == "JD" ? item.price_jd/4 : item.price_usd/4) + " " + util.translate('SAR') }}
+                        </label>
+                        <label class="item-price-title text-start">
+                          {{ util.translate("Down payment *") }}
+                        </label>
+                      </div>
+                    </div>
+          
+          
+                    <div class="d-flex align-items-start justify-content-start">
+                      <button mbBtn class="action-btn" (click)="onItemDetail(item.id)">{{util.translate('Explore')}}</button>
+                    </div>
+          
+                  </div>
+          
+                </div>
+              </div>
+            </div>
+
+          </div>
+          
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

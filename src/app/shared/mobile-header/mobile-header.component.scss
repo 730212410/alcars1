@@ -1,0 +1,48 @@
+.header-section {
+  background-color: var(--header-mobile-section-bkg-color) !important;
+  transition: background-color .3s ease;
+  // position: fixed;
+  position: relative;
+  width: 100%;
+  z-index: 99999;
+  padding: 10px 0px;
+  // height: 74px;
+  height: 74px;
+
+  .logo_img {
+    // content: var(--header-mobile-logo-background-image) !important;
+    height: 30px !important;
+    width: auto;
+  }
+
+  .menu_btn {
+    color: var(--header-mobile-section-item-title-color);
+
+    mdb-icon {
+      font-size: 2rem;
+    }
+  }
+
+  .menu_btn:hover {
+    color: var(--header-mobile-section-item-title-hover-color);
+  }
+
+  .header_items {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    .brand_items {
+      .logo_img {
+        // width: 25px;
+        height: 30px;
+        transition: all 0.2s ease-in-out;
+      }
+
+      .state_lbl {
+        font-size: 12px;
+      }
+    }
+  }
+}

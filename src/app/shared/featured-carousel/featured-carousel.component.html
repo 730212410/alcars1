@@ -1,0 +1,208 @@
+<!-- 
+
+FEATEURED 
+
+-->
+
+<div class="featured_section">
+  <div class="container-fluid " style="direction:ltr !important; overflow: visible !important;">
+
+    <div class="d-flex justify-content-between" [style.direction]=" this.lng === 'ar' ? 'rtl' : 'ltr' + ' !important;'"
+      style="padding:32px 0px;">
+      <div class="d-md-flex d-none">
+        <label class="see-all-label px-sm-2 px-md-4" style="opacity: 0;">{{ util.translate('Show More')
+        }}</label>
+      </div>
+      <label class="section-title">{{ util.translate('JAC® Vehicles') }}</label>
+      <div class="d-flex align-items-center">
+        <label class="see-all-label px-sm-2 px-md-4" (click)="goToAllVehicles()">{{ util.translate('Show More')
+          }}</label>
+      </div>
+    </div>
+
+    <!-- 
+            Categories Selector (desktop)
+      -->
+    <div class="categories-section d-none" [style.direction]=" this.lng === 'ar' ? 'rtl' : 'ltr' + ' !important;'">
+      <div *ngFor="let categoryItem of categoriesList" class="item-container" (click)="pickCategory(categoryItem)">
+        <div class="item-title-container">
+          <label [class]="selectedCategory?.id == categoryItem.id ? 'selected-color-lbl': ''">{{ lng == "en" ?
+            categoryItem.title_en.length > 20 ? (categoryItem.title_en | slice:0:20)+'..' : categoryItem.title_en :
+            categoryItem.title_ar.length > 20 ? (categoryItem.title_ar | slice:0:20)+'..' : categoryItem.title_ar
+            }}</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 
+            Categories Selector (mobile)
+       -->
+<!-- 
+    <div class="row d-flex justify-content-center align-item-center d-none"
+      [style.direction]=" this.lng === 'ar' ? 'rtl' : 'ltr' + ' !important;'">
+      <div class="categories-dropdown">
+        <ng-multiselect-dropdown class="form-drop-down-field" [placeholder]="util.translate('Car Category')"
+          maxHeight="200" [data]="categoriesList" [(ngModel)]="selectedCategories" [settings]="{
+                        position: 'top',
+                         autoPosition: false ,
+                        singleSelection: true,
+                        idField: 'id',
+                        textField:  this.lng === 'ar' ? 'title_ar' : 'title_en',
+                        selectAllText: 'Select All',
+                        unSelectAllText: 'UnSelect All',
+                        allowSearchFilter: false,
+                        showSelectedItemsAtTop: true,
+                        closeDropDownOnSelection: true
+                      }" (onSelect)="OnselectCategory($event)" (onDeSelect)="OnselectCategory($event)"
+          (onSelectAll)="OnselectCategory($event)">
+        </ng-multiselect-dropdown>
+      </div>
+    </div> -->
+
+    <!-- 
+      New Carousel
+    -->
+
+    <ngx-slick-carousel class="carousel slider single-item d-none" #slickModal="slick-carousel"
+      [config]="{'slidesToShow': 2, 'slidesToScroll': 2, 'arrows': true, 'speed': 2000}"> <!--  infinite: true,
+  arrows: false,
+  dots: false,
+  autoplay: false,
+  speed: 800,-->
+      <div ngxSlickItem *ngFor="let item of carsList" class="slide" style="width:320px; height:600px"
+        (click)="onItemDetail(item.id)">
+
+        <div class="item-image"
+          [ngStyle]="{'background-image':'url('+api.mediaURL+item.images[0]+'),url(assets/placeholder.png)'}">
+        </div>
+
+        <div class="container" style="padding:20px 28px;"
+          [style.direction]=" this.lng === 'ar' ? 'rtl' : 'ltr' + ' !important;'">
+
+          <label class="item-title">
+            {{this.lng === 'ar' ? (item.title_ar.length>50)? (item.title_ar | slice:0:50)+'..':(item.title_ar) :
+            (item.title_en.length>50)? (item.title_en | slice:0:50)+'..':(item.title_en) }}
+          </label>
+
+          <!-- <div class="d-flex justify-content-start">
+            <label class="item-type-title text-start">
+              {{ item.year_of_manufacture }}
+            </label>
+            <label class="item-type-title text-start" style="padding:0px 10px">
+              |
+            </label>
+            <label class="item-type-title text-start">
+              {{ util.translate("Fuel") }}
+            </label>
+          </div> -->
+
+          <!-- <label class="item-desc-title text-start">
+            {{ util.translate("Experience the Ease Revolution") }}
+          </label> -->
+
+          <div class="d-flex justify-content-start item-price-holder">
+            <div class="d-flex flex-column justify-content-start">
+              <label class="item-price text-start">
+                <!-- {{ util.getFormatedNumber(util.currency() == "JD" ? item.price_jd : item.price_usd) + " " + (util.currency() == "JD"  ? util.translate('JD') : util.translate('USD'))}} -->
+                {{ util.getFormatedNumber(util.currency() == "JD" ? item.price_jd : item.price_usd) + " " + util.translate('SAR')}}
+              </label>
+              <label class="item-price-title text-start">
+                {{ util.translate("Price *") }}
+              </label>
+            </div>
+
+            <!-- <div class="d-flex flex-column justify-content-start mx-5">
+              <label class="item-price text-start">
+                {{ util.getFormatedNumber(util.currency() == "JD" ? item.price_jd/4 : item.price_usd/4) + " " + (util.currency() == "JD"  ? util.translate('JD') : util.translate('USD'))}}
+              </label>
+              <label class="item-price-title text-start">
+                {{ util.translate("Down payment *") }}
+              </label>
+            </div> -->
+          </div>
+
+
+          <!-- <div class="d-flex align-items-start justify-content-start">
+            <button mbBtn class="action-btn" (click)="onItemDetail(item.id)">{{util.translate('Explore')}}</button>
+          </div> -->
+
+        </div>
+
+      </div>
+    </ngx-slick-carousel>
+
+
+    <!-- 
+      Carousel
+    -->
+
+    <carousel [cellWidth]="util.deviceType == 'mobile' ? 320 : 320" [height]="400" [autoplay]="true" [counter]="false" [arrows]="false"
+      [counterSeparator]="' of '"  [margin]=" util.deviceType == 'mobile' ? 8 : 25" [dots]="true"
+      [arrowsTheme]="'dark'" style="z-index: unset; margin-bottom: 70px; overflow: visible !important;">
+
+      <div class="carousel-cell" *ngFor="let item of carsList" (click)="onItemDetail(item.id)">
+        <!--[style.direction]="this.lng === 'ar' ? 'rtl' : 'ltr' + ' !important;'"-->
+
+        <div class="item-image mt-5"
+          [ngStyle]="{'background-image':'url('+api.mediaURL+item.images[0]+')'}">
+        </div>
+
+        <div class="container" style="padding:20px 28px;"
+          [style.direction]=" this.lng === 'ar' ? 'rtl' : 'ltr' + ' !important;'">
+
+          <div class="d-flex align-items-center justify-content-center">
+            <label class="item-title text-center">
+              {{this.lng === 'ar' ? (item.title_ar.length>50)? (item.title_ar | slice:0:50)+'..':(item.title_ar) :
+              (item.title_en.length>50)? (item.title_en | slice:0:50)+'..':(item.title_en) }}
+            </label>
+          </div>
+          
+<!-- 
+          <div class="d-flex justify-content-start">
+            <label class="item-type-title text-start">
+              {{ item.year_of_manufacture }}
+            </label>
+            <label class="item-type-title text-start" style="padding:0px 10px">
+              |
+            </label>
+            <label class="item-type-title text-start">
+              {{ item.fuel_type > 0 ? this.lng === 'ar' ? fuelTypeList[item.fuel_type-1].title_ar : fuelTypeList[item.fuel_type-1].title_en  : '' }}
+            </label>
+          </div> -->
+
+          <!-- <label class="item-desc-title text-start">
+            {{ util.translate("Experience the Ease Revolution") }}
+          </label> -->
+
+          <div class="d-flex justify-content-center item-price-holder">
+            <div class="d-flex flex-column justify-content-center align-items-center">
+              <label class="item-price-title text-start">
+                {{ util.translate("STARTING FROM") }}
+              </label>
+              <label class="item-price text-start">
+                {{  util.translate('SAR') + " " + util.getFormatedNumber(util.currency() == "JD" ? item.price_jd : item.price_usd) }}
+              </label>
+            </div>
+
+            <!-- <div class="d-flex flex-column justify-content-start mx-5">
+              <label class="item-price text-start">
+                {{ util.getFormatedNumber(util.currency() == "JD" ? item.price_jd/4 : item.price_usd/4) + " " + (util.currency() == "JD"  ? util.translate('JD') : util.translate('USD'))}}
+              </label>
+              <label class="item-price-title text-start">
+                {{ util.translate("Down payment *") }}
+              </label>
+            </div> -->
+          </div>
+
+
+           <div class="d-flex align-items-start justify-content-center">
+            <button mbBtn class="action-btn" (click)="onItemDetail(item.id)">{{util.translate('Explore')}}</button>
+          </div> 
+
+        </div>
+
+      </div>
+      
+    </carousel>
+  </div>
+</div>

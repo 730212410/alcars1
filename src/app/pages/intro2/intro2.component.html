@@ -1,0 +1,184 @@
+<div class="body-bkg">
+
+  <div class="row_div" style="margin-top: 70px">
+    <div class="row">
+      <div class="col-lg-12 back_image bg_image" style="direction: ltr !important;">
+
+        <ngx-slick-carousel class="carousel slider single-item" #slickModal="slick-carousel"
+          [config]="{'slidesToShow': 1, 'slidesToScroll': 1, 'arrows': true, 'speed': 1, 'autoplay': true}" (init)="slickInit($event)">
+          <!--  infinite: true,
+      arrows: false,
+      dots: false,
+      autoplay: false,
+      speed: 800,-->
+          <div ngxSlickItem *ngFor="let item of ['assets/banners/banner1.jpg', 'assets/banners/banner2.jpg', 'assets/banners/banner3.jpg']"
+            class="slide" [style]="util.deviceType == 'mobile' ? 'width:100%; height:100vh' : 'width:100%; height: 560px'">
+
+            <video playsinline muted autoplay loop class="video d-none"
+              style="width: 100vw; height: 100vh; object-fit: cover; position:absolute; z-index:-1;" #videoPlayer1>
+              <source [src]="item" type="video/mp4">
+            </video>
+
+            <img [src]="item" class="video"
+              style="width: 100vw; height: 100%; object-fit: cover; position:absolute; z-index:-1;">
+           
+
+            <div class="overlay d-none">
+              <div class="container-fluid ">
+                <div class="row getapp_div">
+                  <!-- <div class="d-lg-none d-md-flex col-12" style="height: 40px;"></div> -->
+                  <div class="col-lg-12 getapp_content">
+                    <div class="bkg" style="pointer-events: none;"></div>
+                    <div class="contents mx-auto">
+                      <label class="head_lbl">
+                        {{util.translate('Cars Helps you find the car that looks like you')}}</label>
+                      <label class="small_lbl">
+                        {{ util.translate('Exceptional service, extraordinary vehicles') }}
+                      </label>
+
+                      <div class="d-flex align-items-center justify-content-center">
+                        <button mbBtn class="banner-action-btn" (click)="goToAllVehicles()">
+                          {{util.translate('Explore All Cars')}}</button> <!-- (click)="goToRest()" -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 
+aa
+aaa
+aa
+            -->
+
+            <div class="overlay d-none">
+              <div class="container w-100 h-100">
+                      
+                        <!-- Slogan -->
+                      <div class="slogan container item-lbl pt-5">
+                        <div class="mx-auto d-flex align-items-center">
+                          <img [src]="'assets/slogan.png'" onError="this.src='assets/icon.png'">
+                          <div class="mx-2 divider"></div>
+                          <span>{{util.translate('DRIVE YOUR DREAMS')}}</span>
+                        </div>
+                      </div>
+
+                      <!-- action btn -->
+                      <div class="d-flex align-items-center justify-content-center">
+                        <button mbBtn class="banner-action-btn" [style]="util.deviceType == 'mobile' ? 'margin-top: calc(100vh - 300px)' : 'margin-top: calc(100vh - 350px)' " (click)="goToAllVehicles()">
+                          {{util.translate('Explore Car Name')}}</button> <!-- (click)="goToRest()" -->
+                      </div>
+                      
+              </div>
+            </div>
+
+
+
+
+            <!-- 
+
+             -->
+
+          </div>
+        </ngx-slick-carousel>
+
+        <div class="progressBarContainer">
+          <div>
+            <span data-slick-index="0" class="progressBar inProgress inProgress0"></span>
+          </div>
+          <div>
+            <span data-slick-index="1" class="progressBar inProgress inProgress1"></span>
+          </div>
+          <div>
+            <span data-slick-index="2" class="progressBar inProgress inProgress2"></span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 
+
+FEATEURED Cars
+
+ -->
+
+  <app-featured-carousel [theme]="featuredCarouselTheme"></app-featured-carousel>
+
+
+  <!-- 
+
+Installments
+
+ -->
+
+  <!-- <app-installment [theme]="installmentTheme"></app-installment> -->
+
+
+
+  <!-- 
+
+BLOG
+
+ -->
+
+  <app-blog [theme]="blogTheme"></app-blog>
+
+
+  <!-- 
+  
+  Videos
+  
+  -->
+  <div class="mt-5 mb-5">
+    <app-videos [theme]="videosTheme"></app-videos>
+  </div>
+
+  <!-- 
+
+Booking
+
+ -->
+
+  <!-- <app-booking [theme]="bookingTheme"></app-booking> -->
+
+
+  <div class="join-section">
+
+    <!-- Title -->
+    <label class="section-title my-5 text-center">{{ util.translate('JOIN THE JAC®  BRAND COMMUNITY') }}</label>
+
+    <div class="list-items-container py-3" >
+
+      <div class="triangle"></div>
+
+      <div class="list-items row mt-4">
+        <!-- Youtube -->
+        <a [href]="util.twitter_link" class="list-item col-md-4" [style.backgroundImage]="'url(\'assets/imgs/youtube.jpg\')'">
+            <div class="overlay">
+              <label class="title"> {{ util.translate('FOLLOW US ON YOUTUBE') }} </label>
+            </div>
+          </a>
+
+        <!-- INSTA -->
+        <a [href]="util.instagram_link" class="list-item col-md-4" [style.backgroundImage]="'url(\'assets/imgs/insta.jpg\')'">
+          <div class="overlay">
+            <label class="title"> {{ util.translate('FOLLOW US ON INSTAGRAM') }} </label>
+          </div>
+        </a>
+
+        <!-- FACE -->
+        <a [href]="util.facebook_link" class="list-item col-md-4" [style.backgroundImage]="'url(\'assets/imgs/face.jpg\')'">
+          <div class="overlay">
+            <label class="title"> {{ util.translate('FOLLOW US ON FACEBOOK') }} </label>
+          </div>
+        </a>
+      </div>
+
+
+    </div>
+  </div>
+
+</div>

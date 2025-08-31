@@ -1,0 +1,93 @@
+
+<!-- Header bkg -->
+<div class="header-bkg"></div>
+
+<div class="main-content mb-5">
+
+  <!-- Header title -->
+  <div class="head_title container">
+    <label>{{util.translate('About Us')}} </label>
+  </div>
+  
+  <!-- Details Section -->
+  <div class="container">
+
+    <div class="row details-section">
+    
+      <div class="col-md-6">
+        <img [src]="api.mediaURL + settings?.about_widget1_image">
+      </div>
+
+      <div class="col-md-6 mt-4 mt-md-0">
+        <label class="title-1" style="white-space: pre-wrap">
+          {{util.lng() == 'ar' ? settings?.about_widget1_title_ar : settings?.about_widget1_title_en}}
+        </label>
+        <label class="title-2" style="white-space: pre-wrap">
+          {{util.lng() == 'ar' ? settings?.about_widget1_body_ar : settings?.about_widget1_body_en}}
+        </label>
+      </div>
+    
+    </div>
+
+    <div class="row details-section" style="margin-top: 80px;">
+
+      <div class="col-md-6">
+        <label class="title-1" style="white-space: pre-wrap">
+          {{ (util.lng() == 'ar' ? settings?.about_widget2_title_ar : settings?.about_widget2_title_en) }}
+        </label>
+        <label class="title-2" style="white-space: pre-wrap">
+          {{ (util.lng() == 'ar' ? settings?.about_widget2_body_ar : settings?.about_widget2_body_en) }}
+          </label>
+      </div>
+
+      <div class="col-md-6 mt-4 mt-md-0">
+        <img [src]="api.mediaURL + settings?.about_widget2_image">
+      </div>
+    
+    </div>
+
+    <div class="row pros d-none">
+
+      <div class="col-md-4">
+        <div [class]=" selectedCard == 0 ? 'card d-flex flex-column align-items-center card-item card-item-selected' : 'card d-flex flex-column align-items-center card-item'" (click)="setSelectedCard(0)">
+            <!-- <img [src]="'assets/contacticons/location.png'"> -->
+            <i class="fas fa-gas-pump"></i>
+            <label class="title">{{util.translate('Fast & Easy Booking')}}</label>
+            <label class="sub-title">{{util.translate('Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Aenean in')}}</label>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div [class]=" selectedCard == 1 ? 'card d-flex flex-column align-items-center card-item card-item-selected' : 'card d-flex flex-column align-items-center card-item'" (click)="setSelectedCard(1)">
+            <!-- <img [src]="'assets/contacticons/location.png'"> -->
+            <i class="fas fa-gas-pump"></i>
+            <label class="title">{{util.translate('Fast & Easy Booking')}}</label>
+            <label class="sub-title">{{util.translate('Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Aenean in')}}</label>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div [class]=" selectedCard == 2 ? 'card d-flex flex-column align-items-center card-item card-item-selected' : 'card d-flex flex-column align-items-center card-item'" (click)="setSelectedCard(2)">
+            <!-- <img [src]="'assets/contacticons/location.png'"> -->
+            <i class="fas fa-gas-pump"></i>
+            <label class="title">{{util.translate('Fast & Easy Booking')}}</label>
+            <label class="sub-title">{{util.translate('Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Aenean in')}}</label>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="container d-none">
+  <div *ngIf="!loaded">
+    <ngx-skeleton-loader *ngFor="let item of [1,2,3,4,5,6,7,8,9]"
+      [theme]="{ 'border-radius': '5px', height: '10px',width:'100%'}"></ngx-skeleton-loader>
+  </div>
+  <div class="container">
+    <p style="text-align: start" [innerHTML]="lng == 'ar' ? content_ar : content_en" *ngIf="loaded"></p>
+  </div>
+</div>

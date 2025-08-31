@@ -1,0 +1,125 @@
+<footer class="footer-section">
+
+  <!-- Search Bar Section -->
+  <!-- <div class="search-bar-section container d-flex align-items-end justify-content-between " (click)="goToHome4()">
+
+    <a class="d-flex ps-5 search-bar">
+      <i class="fas fa-search"></i>
+      <div class="item-lbl px-3" (click)="goToAbout()">
+        <a>{{util.translate('Search')}}</a>
+      </div>
+    </a>
+
+    <div class="row px-3 pb-2 "> 
+      <a [href]="util.facebook_link" target="_blank" rel="noopener noreferrer">
+        <mdb-icon class="copy-footer-icons" fab icon="facebook-f"></mdb-icon>
+      </a>
+      <a [href]="util.instagram_link" target="_blank" rel="noopener noreferrer">
+        <mdb-icon fab icon="instagram"></mdb-icon>
+      </a>
+      <a [href]="util.twitter_link" target="_blank" rel="noopener noreferrer">
+        <mdb-icon fab icon="twitter"></mdb-icon>
+      </a>
+    </div>
+
+  </div> -->
+
+
+  <!-- Slogan -->
+  <!-- <div class="slogan container pt-5">
+    <div class="d-flex justify-content-start justify-content-md-center align-items-center">
+      <img [src]="'assets/slogan.png'" onError="this.src='assets/icon.png'">
+      <div class="mx-3 divider"></div>
+      <span>{{util.translate('DRIVE YOUR DREAMS')}}</span>
+    </div>
+  </div> -->
+
+  <!-- Sections -->
+  <div class="container section">
+    <div class="row">
+
+      <div class="col-md-4 d-flex flex-column align-items-start pt-5">
+        <label class="title">{{util.translate('ABOUT DEALERSHIP')}}</label>
+        <label class="item">{{util.translate('About Us')}}</label>
+        <label class="item">{{util.translate('Find Us')}}</label>
+        <label class="item">{{util.translate('Contact Us')}}</label>
+      </div>
+
+      <div class="col-md-4 d-flex flex-column align-items-start pt-5">
+        <label class="title">{{util.translate('LEGAL')}}</label>
+        <label class="item">{{util.translate('Privacy Policy')}}</label>
+      </div>
+
+      <div class="col-md-4 d-flex flex-column align-items-start pt-5">
+        <label class="title">{{util.translate('FOLLOW US')}}</label>
+        <div class="row px-3 pb-2 "> 
+          <a [href]="util.facebook_link" target="_blank" rel="noopener noreferrer">
+            <mdb-icon class="copy-footer-icons" fab icon="facebook-f"></mdb-icon>
+          </a>
+          <a [href]="util.instagram_link" target="_blank" rel="noopener noreferrer">
+            <mdb-icon fab icon="instagram"></mdb-icon>
+          </a>
+          <a [href]="util.twitter_link" target="_blank" rel="noopener noreferrer">
+            <mdb-icon fab icon="youtube"></mdb-icon>
+          </a>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+
+    <!-- Divider -->
+    <div class="row container mx-auto mt-5 mb-3" style="border-bottom: 1px solid rgb(133, 132, 132);"></div>
+
+    <div class="container mb-3">
+      <!-- <img class="logo-img" [src]="'assets/slogan.png'" onError="this.src='assets/icon.png'"> -->
+      <img [src]="api.mediaURL +  (selectedTheme.properties['--logo-type'] == 'light' ? util.light_logo : util.dark_logo) "
+      onError="this.src='assets/icon.png'" class="logo-img ">
+    </div>
+
+
+
+  <div class="footer-copyright text-center ">
+    <div style="padding: 60px 0px 20px 0px ;"
+      class="container d-flex flex-column justify-content-center align-items-start align-items-md-center">
+
+      <label [style]="util.deviceType == 'mobile' ? 'margin: 0px 16px; color:#ffffffea; font-size: .98rem; border-top:1px solid grey; padding-top:20px; width:100%' : 'color:#ffffffea; font-size: .98rem; padding-top:20px'" >
+        ©{{util.translate('All rights reserved by JAC Motors 2024')}}
+      </label>
+
+    </div>
+  </div>
+
+  <div class="mini-footer d-none" style="height: 80px; width: 100%; background-color: #C40000;">
+    <div class="container-fluid h-100" style="padding:0px 30px 0px 20px !important;">
+      <div class="d-flex justify-content-between align-items-center h-100">
+
+        <div class="footer-title">
+          <label>{{util.translate("HAVE A QUESTIONS? FEEL FREE TO ASK...")}}</label>
+        </div>
+
+        <div class="d-flex">
+          <!-- Other Details -->
+          <a class="other-details d-flex " [href]="'tel:+' +util.general.mobile" target="_blank" rel="noopener noreferrer" >
+            <div class="d-flex align-items-center" mdbWavesEffect>
+              <mdb-icon class="copy-footer-icons" fab icon="whatsapp"></mdb-icon>
+              <label class="">+{{util.general.mobile}} </label>
+            </div>
+          </a>
+
+          <!-- WhatsApp Details -->
+          <div class="d-flex flex-column justify-content-center align-items-center whatsapp-btn">
+            <div class="row">
+              <a [href]="'https://api.whatsapp.com/send?phone=' +util.general.mobile " target="_blank" rel="noopener noreferrer" class="d-flex align-items-center justify-content-center">
+                <i class="far fa-envelope"></i> <label>{{util.translate('WHATSAPP')}}</label>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</footer>

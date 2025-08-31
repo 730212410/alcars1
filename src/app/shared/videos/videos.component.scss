@@ -1,0 +1,61 @@
+.videos_section {
+  padding-top: 0px;
+  padding-bottom: 30px;
+  background: var(--section-bkg-color);
+
+  .section-title {
+    font-weight: 700 !important;
+    font-size: 34px;
+    text-align: center;
+    width: 100%;
+    padding: 32px 32px 32px;
+    // color: #0A1A2A;
+    color: var(--section-title-color);
+  }
+
+  .item-title {
+    font-weight: 700 !important;
+    font-size: 16px;
+    padding: 20px;
+    color: var(--item-title-color);
+  }
+
+  .video-container1 {
+    // border: 1px solid #e6e6e6;
+    background-color: #dedede;
+    padding: 10px;
+  }
+
+  .video-container1:hover {
+    // background: #2c3e50;
+  }
+
+  .video-frame1 {
+    transition: width 2s, height 2s;
+  }
+
+  .video-frame1:hover {
+    height: 500px;
+  }
+
+  .video-container2 {
+    // border: 1px solid #e6e6e6;
+    // padding: 5px;
+  }
+
+  .video-container2:hover {
+    // background: #2c3e50;
+  }
+
+  .video-frame2 {
+    transition: width 1s, height 1s;
+  }
+
+  .video-frame2:hover {
+    height: 550px;
+  }
+
+  ::ng-deep .small-videos .carousel-container {
+    overflow: visible !important;
+  }
+}
